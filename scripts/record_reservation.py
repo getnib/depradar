@@ -2,8 +2,9 @@
 """Durable reservation intake for getnib/depradar issue-form reservations.
 
 Reads the GitHub issue object from the event payload (GITHUB_EVENT_PATH), parses
-the `audit-request` issue form's "Public repo URL (owner/repo)" field, validates
-that the repo is a public GitHub repository, then durably records the reservation
+the `audit-request` issue form's "Repo URL (owner/repo)" field, checks the repo
+against the GitHub API (public -> verified; 404 -> unverified private/missing, which
+is allowed because the offer covers private repos), then durably records the reservation
 as a JSON file committed under reservations/ (or reservations/test/ for smoke
 tests, which are excluded from real counts). Duplicate reservations for the same
 repo are detected by normalized slug: the first issue wins, later issues get the
@@ -25,7 +26,7 @@ import urllib.request
 API = "https://api.github.com"
 MARKER_PREFIX = "depradar-reservation"
 TEST_LABELS = {"test-reservation", "smoke-test"}
-PRICE = {"currency": "USD", "founding_price_usd": 19, "planned_price_usd": 29,
+PRICE = {"currency": "USD", "founding_price_usd": 19, "standard_price_usd": 29,
          "billing": "one-time", "payment_taken": False}
 SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 REPO_PART_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
@@ -274,36 +275,23 @@ def main():
         return 0
 
     code, repo_meta = api.call("GET", "/repos/%s" % display)
-    if code == 404 or (code == 200 and (repo_meta.get("private") or not repo_meta.get("full_name"))):
-        rec_path = os.path.join(ns_dir, "invalid", "issue-%d.json" % issue_number)
-        prev = load_json(rec_path) or {}
-        rec = {"schema": "depradar.reservation.invalid.v1", "namespace": namespace, "test": is_test,
-               "issue_number": issue_number, "issue_url": issue_url, "author": author,
-               "raw_input": raw, "normalized": display, "reason": "not a public repository" if code == 200 else "repository not found",
-               "recorded_at": prev.get("recorded_at", now)}
-        changed = dump_if_changed(rec_path, rec)
-        count, idx_changed = rebuild_index(ns_dir, namespace, now)
-        comment = ("Could not find a **public** repository at `%s` (GitHub API returned %s). "
-                   "This form only accepts public repos — please edit the issue with a public `owner/repo` URL. "
-                   "No reservation was recorded." % (display, code))
-        posted = post_comment(api, args.repo, issue_number, "invalid", comment)
-        ensure_labels(api, args.repo, issue_number, add=["invalid-reservation"],
-                      remove=["reservation-recorded", "duplicate-reservation"])
-        result.update({"action": "invalid", "repo": display, "api_status": code,
-                       "record_written": changed, "index_count": count, "index_written": idx_changed,
-                       "comment_posted": posted})
-        print(json.dumps(result))
-        return 0
-    if code != 200:
+    if code == 200:
+        visibility = "private" if repo_meta.get("private") else "public"
+        canonical = repo_meta.get("full_name") or display
+    elif code == 404:
+        # Not visible to our token: either a private repo (supported!) or a typo.
+        # Private-repo path is allowed, so record the reservation as unverified rather than rejecting it.
+        visibility = "unverified_private_or_missing"
+        canonical = display
+    else:
         # transient API error: fail loudly so the workflow retries / is visible
         print(json.dumps({"action": "error", "repo": display, "api_status": code,
                           "message": str(repo_meta)[:200]}))
         return 1
-
-    canonical = repo_meta.get("full_name") or display
     if normalize_repo(canonical)[1] != slug_or_err:
         canonical = display
     slug = slug_or_err
+    verified_public = visibility == "public"
     rec_path = os.path.join(ns_dir, slug + ".json")
 
     # Remove stale record files for this same issue under a different slug (issue edited).
@@ -354,6 +342,8 @@ def main():
         rec["repo"] = canonical
         rec["author"] = author or rec.get("author", "")
         rec["issue_url"] = issue_url
+        rec["visibility"] = visibility
+        rec["verified_public_repo"] = verified_public
         action = "updated"
     else:
         rec = {
@@ -369,6 +359,8 @@ def main():
             "issue_created_at": issue.get("created_at"),
             "reserved_at": now,
             "status": "reserved",
+            "visibility": visibility,
+            "verified_public_repo": verified_public,
             "price": PRICE,
             "payment_taken": False,
         }
@@ -379,20 +371,34 @@ def main():
 
     if action == "recorded":
         if is_test:
-            comment = ("🧪 **Smoke-test reservation recorded and excluded from real counts** — `%s`. "
-                       "This issue is labelled `test-reservation`, so the durable record lives at "
+            comment = ("🧪 **Smoke-test reservation recorded and excluded from real counts** — `%s` "
+                       "(visibility: %s). This issue is labelled `test-reservation`, so the durable record lives at "
                        "`reservations/test/%s.json` and is never included in `reservations/index.json` "
-                       "(real reservations only)." % (canonical, slug))
+                       "(real reservations only)." % (canonical, visibility, slug))
             posted = post_comment(api, args.repo, issue_number, "test", comment)
             ensure_labels(api, args.repo, issue_number, add=["reservation-recorded"],
                           remove=["invalid-reservation", "duplicate-reservation"])
         else:
-            comment = ("✅ **Reservation recorded** — `%s` (durable record: `reservations/%s.json`). "
-                       "Reservation only — no payment is taken today. Founding price $19 one-time "
-                       "(planned price $29); 7-day refund, no questions asked. We will reply in this issue "
-                       "with a checkout link when it is live. Delivery: an unlisted link within 24h "
-                       "(an unlisted link is public to anyone who has the URL). The report is a plan from "
-                       "public data, not execution-verified, and not a security audit." % (canonical, slug))
+            if verified_public:
+                comment = ("✅ **Reservation recorded** — `%s` (public repo; durable record: `reservations/%s.json`). "
+                           "Reservation only — no payment is taken today. Price: $19 one-time founding price for the first "
+                           "reservations, $29 standard one-time after. We reply within 1 business day; you pay only when "
+                           "checkout opens, and the 7-day refund window starts when your report is delivered. Delivery "
+                           "within 24h: for a public repo an unlisted link (unlisted means public to anyone who has the "
+                           "URL). Private repos are supported too — the free Action runs inside your own CI with your "
+                           "GITHUB_TOKEN, so no code leaves your repo. The report is a plan from public data, not "
+                           "execution-verified, and not a security audit." % (canonical, slug))
+            else:
+                comment = ("✅ **Reservation recorded** — `%s` (not publicly visible to our API: private repo or typo — "
+                           "recorded as `%s`; durable record: `reservations/%s.json`). **Private repos are supported:** "
+                           "the free Action runs inside your own CI with your own `GITHUB_TOKEN`, so no code leaves your "
+                           "repo. For a private repo the paid report is delivered by email link once checkout is live; "
+                           "until then we will reply in this issue with a private delivery option. Only the repo URL you "
+                           "typed is public in this issue — ask us to delete it any time. Reservation only — no payment "
+                           "is taken today. Price: $19 one-time founding price for the first reservations, $29 standard "
+                           "one-time after; 7-day refund starts when your report is delivered. The report is a plan from "
+                           "public data, not execution-verified, and not a security audit."
+                           % (canonical, visibility, slug))
             posted = post_comment(api, args.repo, issue_number, "recorded", comment)
             ensure_labels(api, args.repo, issue_number, add=["reservation-recorded"],
                           remove=["invalid-reservation", "duplicate-reservation"])
@@ -401,7 +407,8 @@ def main():
         ensure_labels(api, args.repo, issue_number, add=["reservation-recorded"],
                       remove=["invalid-reservation", "duplicate-reservation"])
 
-    result.update({"action": action, "repo": canonical, "slug": slug, "record_path": os.path.relpath(rec_path, args.root),
+    result.update({"action": action, "repo": canonical, "slug": slug, "visibility": visibility,
+                   "record_path": os.path.relpath(rec_path, args.root),
                    "record_written": changed, "index_count": count, "index_written": idx_changed,
                    "comment_posted": posted})
     print(json.dumps(result))

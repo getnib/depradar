@@ -76,37 +76,35 @@ You can also run it locally:
 GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 ```
 
-## Free vs Pro (Pro is planned — not part of today's offer)
+## Free Action vs the one paid offer
 
-| | | Free Action | Pro — planned, not priced yet |
+| | Free Action | Dependency Risk Report & Upgrade Plan — $19 founding / $29 standard, one-time |
 |---|---|---|
-| Weekly `REPORT.md` + `feed.json` digest | ✅ | ✅ |
+| Weekly `REPORT.md` + `feed.json` digest | ✅ | ✅ (same data, deeper) |
 | GHSA advisories for pip/npm + repo health | ✅ | ✅ |
-| Filtered early-warning feed (only what affects your stack, prioritised) | — | ✅ (planned) |
-| Org rollup across all repositories | — | ✅ (planned) |
-| Licence key | — | ✅ (planned) |
-| Monthly re-run delivered as an issue/PR in your own repo | — | ✅ (planned) |
+| Works on public and private repos | ✅ runs in your CI, no backend | ✅ public SBOM, or `REPORT.md` from your private repo |
+| Ranked upgrade order with effort estimates | — | ✅ |
+| Breaking changes quoted from release notes/changelogs | — | ✅ |
+| Abandoned / single-maintainer dependencies + transitive exposure | — | ✅ |
+| Delivery | — | 24h — public repo: unlisted link (public to anyone with the URL); private repo: email link once checkout is live (until then we reply in the issue with a private delivery option) |
 
-**Why not just Dependabot / `pip-audit` / `npm audit`?** Those tools list GHSA advisories. DepRadar's report tells you (1) **what to upgrade first** — risk-ranked, not a flat CVE dump; (2) **breaking changes** pulled from release notes/changelogs; (3) **abandoned or single-maintainer dependencies**; (4) **transitive exposure** — what pulls risky packages in. Pro extends this to a monthly re-run delivered as an issue/PR in your repo.
+A planned Pro tier (monthly re-run as an issue/PR in your repo, org rollup) is **not part of today's offer and has no price**. Not ready to reserve? Get one notification when checkout opens: **[Notify me](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Notify+me)**.
 
-**Pro is not on sale yet.** Checkout is coming; join the waitlist and we'll email you when it opens:
+**Why not just Dependabot / `pip-audit` / `npm audit`?** Those tools list GHSA advisories. DepRadar's report tells you (1) **what to upgrade first** — risk-ranked, not a flat CVE dump; (2) **breaking changes** pulled from release notes/changelogs; (3) **abandoned or single-maintainer dependencies**; (4) **transitive exposure** — what pulls risky packages in.
 
-👉 **[Join the Pro waitlist](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Waitlist)** (one-click form, or use the [waitlist issue template](https://github.com/getnib/depradar/issues/new?template=waitlist.yml))
+### Dependency Risk Report & Upgrade Plan — $19 one-time founding price (standard $29 one-time after)
 
-### Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; standard price $29 after the founding batch)
+Want a human-reviewed, prioritized plan now? **[Reserve a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)** — **$19 one-time founding price for the first reservations; $29 standard one-time after.** Reservation only — no payment is taken today; we reply within 1 business day, you pay only when checkout opens, and the 7-day refund window starts when your report is delivered. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
 
-Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)** — $19 one-time (founding price; standard price $29 after the founding batch). Reservation only — no payment is taken today; we reply in the issue with a checkout link when it is live. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
-
-- Scope: **public or private repos** — the form asks only for the repo URL (`owner/repo`); no manifests, versions or secrets needed. For a private repo the paid report is delivered as a private link once checkout is live (we reply in your issue to arrange it); for a public repo it is a public unlisted link.
-- Delivery: an **unlisted link** to your report within 24h (an unlisted link is public to anyone who has the URL).
-- Refund: **7-day refund, no questions asked** — reply in your request issue.
+- Scope: **public or private repos** — the form asks only for the repo URL (`owner/repo`); never a manifest, secret or source file. The free Action runs inside your own CI with your `GITHUB_TOKEN`, so no code leaves your repo.
+- Delivery (within 24h): **public repo** → unlisted link (public to anyone who has the URL); **private repo** → email link once checkout is live (until then we reply in your issue with a private delivery option). We do not publish private-repo reports or repo names.
+- Refund: **7-day refund, no questions asked** — reply in your request issue; starts when the report is delivered.
 - The report is a plan from public data — **not execution-verified**.
-- Checkout link coming; we reply in the issue to arrange it.
 - Sample: **[See a full sample report →](docs/sample-upgrade-plan.md)** ([rendered](https://getnib.github.io/depradar/sample-upgrade-plan.html)) — a complete report for the same public repo as the free digest (`Python-Markdown/markdown`): 12 ranked upgrades with effort estimates, 24 breaking-change quotes from upstream release notes, stale/single-maintainer evidence with dates, and transitive chains from its 45-package SBOM.
 
 ## Worked remediation example (our own repo)
 
-See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://getnib.github.io/depradar/worked-example.html)) — a real worked example on our own public repo [`getnib/nib`](https://github.com/getnib/nib): inputs (98 locked crates + 17 workflow action refs), findings (0 applicable GHSA advisories across 98 locked crates; 14 near-misses explained; all 17 Actions refs unpinned and 1–4 majors behind), a concrete proposed change (pin to commit SHAs; upgrade table), explicit limitations (plan from public data, not execution-verified), and the $29 reservation CTA.
+See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://getnib.github.io/depradar/worked-example.html)) — a real worked example on our own public repo [`getnib/nib`](https://github.com/getnib/nib): inputs (98 locked crates + 17 workflow action refs), findings (0 applicable GHSA advisories across 98 locked crates; 14 near-misses explained; all 17 Actions refs unpinned and 1–4 majors behind), a concrete proposed change (pin to commit SHAs; upgrade table), explicit limitations (plan from public data, not execution-verified), and the $19 founding / $29 standard reservation CTA.
 
 ## Example Org Risk Scorecards
 

@@ -1,29 +1,24 @@
-name: Join the DepRadar Pro waitlist
-description: Join the early-access waitlist for DepRadar Pro ($19/mo) - monthly re-run delivered as an issue/PR in your repo, filtered early-warning feed, org rollup, licence key. Waitlist only - no payment today.
-title: "Waitlist: "
+name: Notify me when checkout opens
+description: One GitHub notification when the Dependency Risk Report & Upgrade Plan checkout is live ($19 founding one-time for the first reservations, $29 standard one-time after). No price, no payment today.
+title: "Notify me: "
 labels: ["waitlist"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in DepRadar Pro! **Waitlist only — no payment today.** We will reply in this issue when checkout opens. You will get GitHub notifications automatically; no email needed.
-  - type: input
-    id: org
-    attributes:
-      label: GitHub org or username (optional)
-      description: Helps us size the org rollup feature.
-      placeholder: my-org
+        **Notify only — no price attached and no payment today.** We will reply in this issue when the checkout for the **Dependency Risk Report & Upgrade Plan** opens: **$19 one-time founding price** for the first reservations, **$29 standard one-time** after. You get GitHub notifications automatically; no email needed.
+        Want to reserve a report now instead? Use the [Reservation form](https://github.com/getnib/depradar/issues/new?template=audit-request.yml).
   - type: dropdown
     id: stack
     attributes:
-      label: Main ecosystem
+      label: Main ecosystem (optional)
       options:
         - npm
         - pip
         - Both
         - GitHub repos only
   - type: textarea
-    id: must_have
+    id: note
     attributes:
-      label: What would make Pro a must-have for you? (optional)
-      placeholder: e.g. Slack alerts for critical advisories, licence compliance...
+      label: Anything else? (optional)
+      placeholder: e.g. private repo, team size, what would make this a must-have...

@@ -8,13 +8,14 @@ table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-
 th,td{border:1px solid #2a3350;padding:6px 9px;text-align:left;vertical-align:top}
 th{background:#141a2e}blockquote{border-left:3px solid #4cc9f0;margin:12px 0;padding:4px 14px;color:#9aa4bf}
 hr{border:0;border-top:1px solid #2a3350;margin:28px 0}.nav{font-size:14px;margin-bottom:14px}</style></head><body><div class='wrap'><div class='nav'><a href='index.html'>← DepRadar</a></div><h1>DepRadar — Privacy Policy</h1>
-<p>_Last updated: 2026-12-20_</p>
-<p>Plain-language summary: we collect almost nothing, and we don't sell data.</p>
+<p><em>Last updated: 2026-12-20</em></p>
+<p>Plain-language summary: we collect almost nothing, we don't publish your repo, and we don't sell data.</p>
 <ul>
 <li><strong>This website.</strong> The static pages on https://getnib.github.io/depradar/ are served by GitHub Pages. We do not run analytics, ads or tracking scripts, and we load no third-party assets. GitHub may keep standard server logs under its own privacy policy.</li>
-<li><strong>The GitHub Action.</strong> DepRadar runs inside your own CI. It reads your dependency list and calls <code>api.github.com</code> using the token you provide (by default the workflow's <code>GITHUB_TOKEN</code>). Nothing is sent to us or to any third party — there is no DepRadar backend.</li>
-<li><strong>Reports.</strong> <code>REPORT.md</code> and <code>feed.json</code> are written to your workspace and only go wherever your workflow puts them (artifacts, a commit in your repo).</li>
-<li><strong>Waitlist and audit requests.</strong> If you open a waitlist or audit-request issue, GitHub publicly shows what you write there (for example an email address, if you include one). We use it only to contact you about DepRadar. You can ask us to delete it by commenting on the issue or opening a new one.</li>
-<li><strong>Payments.</strong> When paid tiers launch, payment processing will be handled by a third-party provider; card details will never touch our systems or GitHub issues.</li>
+<li><strong>The GitHub Action.</strong> DepRadar runs inside your own CI — public or private repo. It reads your dependency list and calls <code>api.github.com</code> using the token you provide (by default the workflow's <code>GITHUB_TOKEN</code>). Nothing is sent to us or to any third party — there is no DepRadar backend. No code leaves your repo.</li>
+<li><strong>Reports.</strong> <code>REPORT.md</code> and <code>feed.json</code> are written to your workspace and only go wherever your workflow puts them (artifacts, a commit in your repo). We never receive them unless you choose to share them (for a private-repo paid report).</li>
+<li><strong>Reservations and notify requests.</strong> A reservation or "notify me" issue is a public GitHub issue: GitHub publicly shows what you write there (for example the repo URL, or an email address if you include one). We ask only for the repo URL (<code>owner/repo</code>) — never paste manifests, code or secrets. We use the issue only to contact you about DepRadar; ask us to delete it by commenting on the issue or opening a new one.</li>
+<li><strong>What is public and what is not.</strong> Public: this site, and the text of your reservation/notify issue. Public-repo reports are delivered as an unlisted link — public to anyone who has the URL. Not public: your repo contents (never sent to us by the Action); private-repo reports are delivered by email link once checkout is live (until then we reply in your issue with a private delivery option), and we do not publish private-repo reports or repo names.</li>
+<li><strong>Payments.</strong> When checkout launches, payment processing will be handled by a third-party provider; card details will never touch our systems or GitHub issues.</li>
 <li><strong>Contact.</strong> Open an issue at https://github.com/getnib/depradar/issues.</li>
 </ul></div></body></html>

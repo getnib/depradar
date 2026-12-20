@@ -2,7 +2,7 @@
 
 **Generated:** 2026-12-20T09:05Z (box UTC) · **Repo:** [Python-Markdown/markdown](https://github.com/Python-Markdown/markdown) · **Scope:** this public repository only · **Method:** public data only, fetched live at generation time.
 
-This is a real sample of what the **$19 Dependency Risk Report & Upgrade Plan** buys. It is **not a security audit**: it ranks what to upgrade first, quotes breaking-change notes from the projects' own release notes, and flags maintenance concentration and stale dependencies. Every claim below traces to a public URL fetched at generation time; nothing is estimated, inferred from memory, or fabricated.
+This is a real sample of what the **$19 founding / $29 standard Dependency Risk Report & Upgrade Plan** buys. It is **not a security audit**: it ranks what to upgrade first, quotes breaking-change notes from the projects' own release notes, and flags maintenance concentration and stale dependencies. Every claim below traces to a public URL fetched at generation time; nothing is estimated, inferred from memory, or fabricated.
 
 ## Scope & method
 
@@ -145,11 +145,11 @@ SBOM available: `GET /repos/Python-Markdown/markdown/dependency-graph/sbom` retu
 
 Five SBOM PyPI entries appear **without a version** (`mkdocstrings`, `setuptools`, `mdx-gh-links`, `mkdocs`, `mkdocs-nature`) — treat those as unpinned until proven otherwise.
 
-## (e) What the $19 report adds vs the free digest
+## (e) What the paid report adds vs the free digest
 
 The free teaser (`docs/sample-report.md`, same repo, same data source) is a flat auto-generated list: "13 packages/repos checked · 23 advisories found (high: 10, medium: 8, low: 5)". It cannot tell you which of those 23 matter. For this repo, most do not.
 
-| | Free digest | This $19 report |
+| | Free digest | This paid report |
 |---|---|---|
 | Advisories | 23 rows, sorted by severity | Same 23 records, **each evaluated against the pinned version**: 0 match; `setuptools` flagged as unverifiable |
 | E.g. `mkdocs` GHSA-qh9q-34h6-hcv9 (HIGH) | Listed as HIGH | Range is `= 1.2.2`; installed 1.6.1 → not affected |
@@ -162,7 +162,7 @@ The free teaser (`docs/sample-report.md`, same repo, same data source) is a flat
 
 ## (f) Reserve a report for your repo
 
-**→ [Reserve a Dependency Risk Report & Upgrade Plan — $19 one-time](https://github.com/getnib/depradar/issues/new?template=audit-request.yml)** — *Reservation only — no payment today.* Public repos only; the form asks only for your repo URL. Delivery: an unlisted link within 24h. Not a security audit — a prioritisation and upgrade plan from public data.
+**→ [Reserve a Dependency Risk Report & Upgrade Plan — $19 founding one-time (standard $29)](https://github.com/getnib/depradar/issues/new?template=audit-request.yml)** — *Reservation only — no payment today.* Works for public and private repos: the form asks only for your repo URL. The free Action runs inside your own CI (`GITHUB_TOKEN`), so no code leaves your repo; the paid report uses only your repo's dependency data (public SBOM, or the `REPORT.md` your private repo's CI generates — never a manifest, secret or source file). Delivery within 24h: public repo → unlisted link (public to anyone who has the URL); private repo → email link once checkout is live (until then we reply in the issue with a private delivery option). 7-day refund starts when your report is delivered. Not a security audit — a prioritisation and upgrade plan from public data; not execution-verified.
 
 ---
 

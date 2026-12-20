@@ -1,7 +1,7 @@
 # Reservation records (durable)
 
 Durable, versioned store of reservations for the **Dependency Risk Report & Upgrade Plan**
-($19 founding price, planned $29 one-time; reservation only — no payment is taken today).
+($19 founding one-time for the first reservations, $29 standard one-time after; reservation only — no payment is taken today).
 
 Submitted through the GitHub issue form (`.github/ISSUE_TEMPLATE/audit-request.yml`) and recorded
 automatically by `.github/workflows/reservation-intake.yml` → `scripts/record_reservation.py`.
@@ -17,8 +17,8 @@ Every change is a git commit, so the record survives worker/box restarts and can
 
 ## Rules
 
-1. **Validation**: the repo value must resolve via `GET /repos/{owner}/{repo}` to a public repository.
+1. **Validation**: the repo value must be in `owner/repo` form. `GET /repos/{owner}/{repo}` 200 → `visibility: public` (or `private`); **404 → recorded as `visibility: unverified_private_or_missing`** (private repos are supported — the free Action runs in the buyer's own CI, and the private-repo report is delivered by email link once checkout is live). Only malformed input is rejected (`invalid-reservation`).
 2. **Dedup**: key = normalized `owner/repo` (case-insensitive). If a record already exists from a different issue, the new issue is labelled `duplicate-reservation`, commented with a link to the original, and recorded under `duplicates/` — the primary record and `index.json` are unchanged.
 3. **Test exclusion**: issues labelled `test-reservation`/`smoke-test` or titled `[test] …` are recorded under `test/` only and never appear in `reservations/index.json`.
 4. **Idempotency**: `edited`/`labeled` events recompute the same files; unchanged content produces no commit and no duplicate comment (bot comments carry a `<!-- depradar-reservation:<kind>:v1 -->` marker).
-5. **Price at reservation time**: record embeds `price` (`founding_price_usd: 19`, `planned_price_usd: 29`, `payment_taken: false`).
+5. **Price at reservation time**: record embeds `price` (`founding_price_usd: 19`, `standard_price_usd: 29`, `payment_taken: false`) and `visibility` (`public` / `private` / `unverified_private_or_missing`).
