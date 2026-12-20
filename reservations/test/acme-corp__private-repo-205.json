@@ -1,0 +1,24 @@
+{
+  "schema": "depradar.reservation.v1",
+  "namespace": "test",
+  "excluded_from_real_count": true,
+  "test": true,
+  "repo": "acme-corp/private-repo-205",
+  "slug": "acme-corp__private-repo-205",
+  "issue_number": 5,
+  "issue_url": "https://github.com/getnib/depradar/issues/5",
+  "author": "0xcindersec",
+  "issue_created_at": "2026-12-20T11:32:43Z",
+  "reserved_at": "2026-12-20T11:32:54Z",
+  "status": "reserved",
+  "visibility": "unverified_private_or_missing",
+  "verified_public_repo": false,
+  "price": {
+    "currency": "USD",
+    "founding_price_usd": 19,
+    "standard_price_usd": 29,
+    "billing": "one-time",
+    "payment_taken": false
+  },
+  "payment_taken": false
+}
