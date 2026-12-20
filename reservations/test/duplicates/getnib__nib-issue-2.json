@@ -1,0 +1,13 @@
+{
+  "schema": "depradar.reservation.duplicate.v1",
+  "namespace": "test",
+  "test": true,
+  "repo": "getnib/nib",
+  "slug": "getnib__nib",
+  "issue_number": 2,
+  "issue_url": "https://github.com/getnib/depradar/issues/2",
+  "author": "0xcindersec",
+  "duplicate_of_issue": 1,
+  "duplicate_of_url": "https://github.com/getnib/depradar/issues/1",
+  "recorded_at": "2026-12-20T11:07:08Z"
+}
