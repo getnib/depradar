@@ -263,9 +263,9 @@ def main():
                "raw_input": raw, "reason": slug_or_err, "recorded_at": prev.get("recorded_at", now)}
         changed = dump_if_changed(rec_path, rec)
         count, idx_changed = rebuild_index(ns_dir, namespace, now)
-        comment = ("Could not find a public repository at `%s` — the value does not look like a public "
-                   "`owner/repo` URL. Please edit this issue with a public repo URL "
-                   "(https://github.com/owner/repo). No reservation was recorded." % (raw or "(empty)"))
+        comment = ("Could not read `%s` as an `owner/repo` URL. Please edit this issue with the repo URL "
+                   "in `owner/repo` form (public or private — e.g. https://github.com/owner/repo). "
+                   "No reservation was recorded." % (raw or "(empty)"))
         posted = post_comment(api, args.repo, issue_number, "invalid", comment)
         ensure_labels(api, args.repo, issue_number, add=["invalid-reservation"],
                       remove=["reservation-recorded", "duplicate-reservation"])
