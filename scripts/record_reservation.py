@@ -256,9 +256,10 @@ def main():
     if display is None:
         # invalid input
         rec_path = os.path.join(ns_dir, "invalid", "issue-%d.json" % issue_number)
+        prev = load_json(rec_path) or {}
         rec = {"schema": "depradar.reservation.invalid.v1", "namespace": namespace, "test": is_test,
                "issue_number": issue_number, "issue_url": issue_url, "author": author,
-               "raw_input": raw, "reason": slug_or_err, "recorded_at": now}
+               "raw_input": raw, "reason": slug_or_err, "recorded_at": prev.get("recorded_at", now)}
         changed = dump_if_changed(rec_path, rec)
         count, idx_changed = rebuild_index(ns_dir, namespace, now)
         comment = ("Could not find a public repository at `%s` — the value does not look like a public "
@@ -275,10 +276,11 @@ def main():
     code, repo_meta = api.call("GET", "/repos/%s" % display)
     if code == 404 or (code == 200 and (repo_meta.get("private") or not repo_meta.get("full_name"))):
         rec_path = os.path.join(ns_dir, "invalid", "issue-%d.json" % issue_number)
+        prev = load_json(rec_path) or {}
         rec = {"schema": "depradar.reservation.invalid.v1", "namespace": namespace, "test": is_test,
                "issue_number": issue_number, "issue_url": issue_url, "author": author,
                "raw_input": raw, "normalized": display, "reason": "not a public repository" if code == 200 else "repository not found",
-               "recorded_at": now}
+               "recorded_at": prev.get("recorded_at", now)}
         changed = dump_if_changed(rec_path, rec)
         count, idx_changed = rebuild_index(ns_dir, namespace, now)
         comment = ("Could not find a **public** repository at `%s` (GitHub API returned %s). "
@@ -316,10 +318,11 @@ def main():
     if isinstance(existing, dict) and existing.get("issue_number") != issue_number:
         # Duplicate: repo already reserved by another issue in this namespace.
         dup_path = os.path.join(ns_dir, "duplicates", "%s-issue-%d.json" % (slug, issue_number))
+        prev = load_json(dup_path) or {}
         dup = {"schema": "depradar.reservation.duplicate.v1", "namespace": namespace, "test": is_test,
                "repo": canonical, "slug": slug, "issue_number": issue_number, "issue_url": issue_url,
                "author": author, "duplicate_of_issue": existing.get("issue_number"),
-               "duplicate_of_url": existing.get("issue_url"), "recorded_at": now}
+               "duplicate_of_url": existing.get("issue_url"), "recorded_at": prev.get("recorded_at", now)}
         changed = dump_if_changed(dup_path, dup)
         inv = os.path.join(ns_dir, "invalid", "issue-%d.json" % issue_number)
         if os.path.exists(inv):
