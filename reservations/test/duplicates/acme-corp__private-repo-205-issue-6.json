@@ -1,0 +1,13 @@
+{
+  "schema": "depradar.reservation.duplicate.v1",
+  "namespace": "test",
+  "test": true,
+  "repo": "acme-corp/private-repo-205",
+  "slug": "acme-corp__private-repo-205",
+  "issue_number": 6,
+  "issue_url": "https://github.com/getnib/depradar/issues/6",
+  "author": "0xcindersec",
+  "duplicate_of_issue": 5,
+  "duplicate_of_url": "https://github.com/getnib/depradar/issues/5",
+  "recorded_at": "2026-12-20T11:33:34Z"
+}
