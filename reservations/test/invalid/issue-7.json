@@ -1,0 +1,11 @@
+{
+  "schema": "depradar.reservation.invalid.v1",
+  "namespace": "test",
+  "test": true,
+  "issue_number": 7,
+  "issue_url": "https://github.com/getnib/depradar/issues/7",
+  "author": "0xcindersec",
+  "raw_input": "",
+  "reason": "not in owner/repo form",
+  "recorded_at": "2026-12-20T11:34:11Z"
+}
