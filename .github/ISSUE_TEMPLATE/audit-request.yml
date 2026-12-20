@@ -1,15 +1,16 @@
-name: Dependency Risk Report & Upgrade Plan ($9 one-time)
-description: Request a prioritized dependency risk report and upgrade plan from public data (public repos only).
-title: "Audit request: "
+name: Reserve a Dependency Risk Report & Upgrade Plan ($19 one-time)
+description: Reserve a prioritized dependency risk report and upgrade plan from public data (public repos only). No payment is taken today.
+title: "Report request: "
 labels: ["audit-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Dependency Risk Report & Upgrade Plan — $9 one-time.**
+        **Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; list $29).**
         Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes/changelogs, abandoned or single-maintainer dependencies, and transitive exposure.
 
-        Scope: **public repos only**. Delivery: an unlisted link to your report within 24h. Checkout link coming — we'll reply in this issue to confirm and arrange payment.
+        Scope: **public repos only**. Delivery: an unlisted link to your report within 24h.
+        **Reservation only — no payment is taken today.** We reply in this issue to confirm scope, and send a checkout link when it is live.
   - type: input
     id: repo
     attributes:
