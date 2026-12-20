@@ -1,6 +1,6 @@
 {
   "schema": "depradar.feed/v1",
-  "generated_at": "2026-12-20T08:44:32Z",
+  "generated_at": "2026-12-20T08:49:25Z",
   "source": "https://api.github.com",
   "deps_file": "deps.txt",
   "packages": [
@@ -922,7 +922,7 @@
       "name": "psf/requests",
       "url": "https://github.com/psf/requests",
       "archived": false,
-      "stars": 54910,
+      "stars": 54911,
       "open_issues": 266,
       "pushed_at": "2026-12-07T16:54:11Z",
       "default_branch": "main",
@@ -962,9 +962,14 @@
       "archived": false,
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-20T08:44:20Z",
+      "pushed_at": "2026-12-20T08:49:15Z",
       "default_branch": "main",
-      "latest_release": null,
+      "latest_release": {
+        "tag": "v1.0.0",
+        "name": "DepRadar v1.0.0",
+        "published_at": "2026-12-20T08:49:15Z",
+        "html_url": "https://github.com/getnib/depradar/releases/tag/v1.0.0"
+      },
       "errors": [],
       "description": "Free GitHub Action: weekly dependency risk, security-advisory and release digest for your stack",
       "days_since_push": 0,
