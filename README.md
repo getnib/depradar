@@ -93,9 +93,9 @@ GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 
 👉 **[Join the Pro waitlist](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Waitlist)** (one-click form, or use the [waitlist issue template](https://github.com/getnib/depradar/issues/new?template=waitlist.yml))
 
-### Dependency Risk Report & Upgrade Plan — $9 one-time
+### Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; list $29)
 
-Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Audit+request)** — $9 one-time. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
+Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)** — $19 one-time (founding price; list $29). Reservation only — no payment is taken today; we reply in the issue with a checkout link when it is live. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
 
 - Scope: **public repos only** — the form asks only for the repo URL (`owner/repo`). No manifests, versions or secrets needed.
 - Delivery: an **unlisted link** to your report within 24h.
