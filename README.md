@@ -82,11 +82,11 @@ GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 |---|---|---|
 | Weekly `REPORT.md` + `feed.json` digest | ✅ | ✅ (same data, deeper) |
 | GHSA advisories for pip/npm + repo health | ✅ | ✅ |
-| Works on public and private repos | ✅ runs in your CI, no backend | ✅ public SBOM, or `REPORT.md` from your private repo |
+| Works on public repos | ✅ runs in your CI, no backend | ✅ public SBOM (private-repo reports: planned, pending terms approval) |
 | Ranked upgrade order with effort estimates | — | ✅ |
 | Breaking changes quoted from release notes/changelogs | — | ✅ |
 | Abandoned / single-maintainer dependencies + transitive exposure | — | ✅ |
-| Delivery | — | 24h — public repo: unlisted link (public to anyone with the URL); private repo: email link once checkout is live (until then we reply in the issue with a private delivery option) |
+| Delivery | — | 24h — unlisted link to the report (public to anyone who has the URL) |
 
 A planned Pro tier (monthly re-run as an issue/PR in your repo, org rollup) is **not part of today's offer and has no price**. Not ready to reserve? Get one notification when checkout opens: **[Notify me](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Notify+me)**.
 
@@ -96,8 +96,8 @@ A planned Pro tier (monthly re-run as an issue/PR in your repo, org rollup) is *
 
 Want a human-reviewed, prioritized plan now? **[Reserve a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)** — **$19 one-time founding price for the first 25 reservations; $29 standard one-time after.** Reservation only — no payment is taken today; we reply within 1 business day, you pay only when checkout opens, and the 7-day refund window starts when your report is delivered. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
 
-- Scope: **public or private repos** — the form asks only for the repo URL (`owner/repo`); never a manifest, secret or source file. The free Action runs inside your own CI with your `GITHUB_TOKEN`, so no code leaves your repo.
-- Delivery (within 24h): **public repo** → unlisted link (public to anyone who has the URL); **private repo** → email link once checkout is live (until then we reply in your issue with a private delivery option). We do not publish private-repo reports or repo names.
+- Scope: **public repos only** today — the form asks only for the repo URL (`owner/repo`); never a manifest, secret or source file. (Private-repo reports are planned, pending terms approval.) The free Action runs inside your own CI with your `GITHUB_TOKEN`, so no code leaves your repo.
+- Delivery (within 24h): an **unlisted link** to your report — public to anyone who has the URL.
 - Refund: **7-day refund, no questions asked** — reply in your request issue; starts when the report is delivered.
 - The report is a plan from public data — **not execution-verified**.
 - Sample: **[See a full sample report →](docs/sample-upgrade-plan.md)** ([rendered](https://getnib.github.io/depradar/sample-upgrade-plan.html)) — a complete report for the same public repo as the free digest (`Python-Markdown/markdown`): 12 ranked upgrades with effort estimates, 24 breaking-change quotes from upstream release notes, stale/single-maintainer evidence with dates, and transitive chains from its 45-package SBOM.
