@@ -1,0 +1,37 @@
+name: Join the DepRadar Pro waitlist
+description: Get early access to DepRadar Pro ($19/mo) - filtered early-warning feed, org rollup and licence key.
+title: "Waitlist: "
+labels: ["waitlist"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in DepRadar Pro! Submit this short form and we'll email you when checkout opens.
+  - type: input
+    id: email
+    attributes:
+      label: Email
+      description: Where should we send your invite when Pro opens?
+      placeholder: you@company.com
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: GitHub org or username (optional)
+      description: Helps us size the org rollup feature.
+      placeholder: my-org
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Main ecosystem
+      options:
+        - npm
+        - pip
+        - Both
+        - GitHub repos only
+  - type: textarea
+    id: must_have
+    attributes:
+      label: What would make Pro a must-have for you? (optional)
+      placeholder: e.g. Slack alerts for critical advisories, licence compliance...

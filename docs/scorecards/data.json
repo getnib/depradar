@@ -1,0 +1,455 @@
+{
+  "generated_at": "2026-12-20T08:34:56Z",
+  "scorecards": [
+    {
+      "slug": "getnib",
+      "title": "getnib (org)",
+      "generated_at": "2026-12-20T08:34:56Z",
+      "deps": [
+        "github:getnib/nib",
+        "github:getnib/homebrew-tap",
+        "github:getnib/depradar"
+      ],
+      "packages": [],
+      "repos": [
+        {
+          "name": "getnib/nib",
+          "url": "https://github.com/getnib/nib",
+          "archived": false,
+          "stars": 2,
+          "open_issues": 1,
+          "pushed_at": "2026-12-20T08:15:59Z",
+          "default_branch": "main",
+          "latest_release": {
+            "tag": "v0.3.2",
+            "name": "nib v0.3.2",
+            "published_at": "2026-12-20T08:10:40Z",
+            "html_url": "https://github.com/getnib/nib/releases/tag/v0.3.2"
+          },
+          "errors": [],
+          "description": "The Bitter Lesson for AI agents: a minimal coding-agent harness \u2014 one binary, one bash tool, editable transcripts, a cost meter, and self-modifying multi-agent swarms. Bench (dev-split-8, n=8, QC): nib 0.3.0 8/8 @ $0.0173\u20130.0183/task vs opencode 1.17.12 4/8\u20135/8 @ $0.0272\u20130.0326; frontier 0.50 @ $0.0123 \u2192 1.00 @ $0.0173.",
+          "days_since_push": 0,
+          "flags": []
+        },
+        {
+          "name": "getnib/homebrew-tap",
+          "url": "https://github.com/getnib/homebrew-tap",
+          "archived": false,
+          "stars": 0,
+          "open_issues": 0,
+          "pushed_at": "2026-12-18T09:53:09Z",
+          "default_branch": "main",
+          "latest_release": null,
+          "errors": [],
+          "description": "Homebrew formulae for getnib tools",
+          "days_since_push": 1,
+          "flags": []
+        },
+        {
+          "name": "getnib/depradar",
+          "url": "https://github.com/getnib/depradar",
+          "archived": false,
+          "stars": 0,
+          "open_issues": 0,
+          "pushed_at": "2026-12-20T08:30:39Z",
+          "default_branch": "main",
+          "latest_release": null,
+          "errors": [],
+          "description": "Free GitHub Action: weekly dependency risk, security-advisory and release digest for your stack",
+          "days_since_push": 0,
+          "flags": []
+        }
+      ],
+      "errors": [],
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0
+      },
+      "advisories_total": 0,
+      "advisories_recent_12m": 0,
+      "recent_severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0
+      },
+      "stale_or_archived": 0,
+      "last_push": "2026-12-20T08:30:39Z",
+      "lowest_latest_release": null,
+      "risk_score": 100,
+      "risk_grade": "A"
+    },
+    {
+      "slug": "psf-requests",
+      "title": "psf/requests (Python)",
+      "generated_at": "2026-12-20T08:34:58Z",
+      "deps": [
+        "pip:requests",
+        "pip:urllib3",
+        "github:psf/requests"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "requests",
+          "advisory_count": 8,
+          "top": [
+            {
+              "id": "GHSA-x84v-xcm2-53pg",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-x84v-xcm2-53pg",
+              "fixed_version": "2.20.0"
+            },
+            {
+              "id": "GHSA-gc5v-m9x4-r6x2",
+              "severity": "medium",
+              "html_url": "https://github.com/advisories/GHSA-gc5v-m9x4-r6x2",
+              "fixed_version": "2.33.0"
+            },
+            {
+              "id": "GHSA-9hjg-9r4m-mvj7",
+              "severity": "medium",
+              "html_url": "https://github.com/advisories/GHSA-9hjg-9r4m-mvj7",
+              "fixed_version": "2.32.4"
+            }
+          ]
+        },
+        {
+          "ecosystem": "pip",
+          "name": "urllib3",
+          "advisory_count": 22,
+          "top": [
+            {
+              "id": "GHSA-www2-v7xj-xrc6",
+              "severity": "critical",
+              "html_url": "https://github.com/advisories/GHSA-www2-v7xj-xrc6",
+              "fixed_version": "1.23"
+            },
+            {
+              "id": "GHSA-vxq7-64xx-v4gw",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-vxq7-64xx-v4gw",
+              "fixed_version": "2.8.0"
+            },
+            {
+              "id": "GHSA-8988-9cw3-xx77",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-8988-9cw3-xx77",
+              "fixed_version": "2.8.0"
+            }
+          ]
+        }
+      ],
+      "repos": [
+        {
+          "name": "psf/requests",
+          "url": "https://github.com/psf/requests",
+          "archived": false,
+          "stars": 54910,
+          "open_issues": 266,
+          "pushed_at": "2026-12-07T16:54:11Z",
+          "default_branch": "main",
+          "latest_release": {
+            "tag": "v2.34.2",
+            "name": "v2.34.2",
+            "published_at": "2026-05-14T19:27:15Z",
+            "html_url": "https://github.com/psf/requests/releases/tag/v2.34.2"
+          },
+          "errors": [],
+          "description": "A simple, yet elegant, HTTP library.",
+          "days_since_push": 12,
+          "flags": []
+        }
+      ],
+      "errors": [],
+      "severity_counts": {
+        "critical": 1,
+        "high": 12,
+        "medium": 17,
+        "low": 0,
+        "unknown": 0
+      },
+      "advisories_total": 30,
+      "advisories_recent_12m": 7,
+      "recent_severity_counts": {
+        "critical": 0,
+        "high": 5,
+        "medium": 2,
+        "low": 0,
+        "unknown": 0
+      },
+      "stale_or_archived": 0,
+      "last_push": "2026-12-07T16:54:11Z",
+      "lowest_latest_release": null,
+      "risk_score": 32,
+      "risk_grade": "D"
+    },
+    {
+      "slug": "lodash",
+      "title": "lodash/lodash (JavaScript)",
+      "generated_at": "2026-12-20T08:35:00Z",
+      "deps": [
+        "npm:lodash",
+        "github:lodash/lodash"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "lodash",
+          "advisory_count": 11,
+          "top": [
+            {
+              "id": "GHSA-jf85-cpcp-j695",
+              "severity": "critical",
+              "html_url": "https://github.com/advisories/GHSA-jf85-cpcp-j695",
+              "fixed_version": "4.17.12"
+            },
+            {
+              "id": "GHSA-r5fr-rjxr-66jc",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+              "fixed_version": "4.18.0"
+            },
+            {
+              "id": "GHSA-35jh-r3h4-6jhm",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+              "fixed_version": "4.17.21"
+            }
+          ]
+        }
+      ],
+      "repos": [
+        {
+          "name": "lodash/lodash",
+          "url": "https://github.com/lodash/lodash",
+          "archived": false,
+          "stars": 61385,
+          "open_issues": 138,
+          "pushed_at": "2026-10-01T23:04:09Z",
+          "default_branch": "main",
+          "latest_release": {
+            "tag": "4.18.1",
+            "name": "4.18.1",
+            "published_at": "2026-04-01T21:01:28Z",
+            "html_url": "https://github.com/lodash/lodash/releases/tag/4.18.1"
+          },
+          "errors": [],
+          "description": "A modern JavaScript utility library delivering modularity, performance, & extras.",
+          "days_since_push": 79,
+          "flags": []
+        }
+      ],
+      "errors": [],
+      "severity_counts": {
+        "critical": 1,
+        "high": 4,
+        "medium": 5,
+        "low": 1,
+        "unknown": 0
+      },
+      "advisories_total": 11,
+      "advisories_recent_12m": 3,
+      "recent_severity_counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 2,
+        "low": 0,
+        "unknown": 0
+      },
+      "stale_or_archived": 0,
+      "last_push": "2026-10-01T23:04:09Z",
+      "lowest_latest_release": null,
+      "risk_score": 80,
+      "risk_grade": "B"
+    },
+    {
+      "slug": "expressjs-express",
+      "title": "expressjs/express (JavaScript)",
+      "generated_at": "2026-12-20T08:35:01Z",
+      "deps": [
+        "npm:express",
+        "github:expressjs/express"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "express",
+          "advisory_count": 6,
+          "top": [
+            {
+              "id": "GHSA-cm5g-3pgc-8rg4",
+              "severity": "medium",
+              "html_url": "https://github.com/advisories/GHSA-cm5g-3pgc-8rg4",
+              "fixed_version": "4.0.0-rc1"
+            },
+            {
+              "id": "GHSA-rv95-896h-c2vc",
+              "severity": "medium",
+              "html_url": "https://github.com/advisories/GHSA-rv95-896h-c2vc",
+              "fixed_version": "4.19.2"
+            },
+            {
+              "id": "GHSA-gpvr-g6gh-9mc2",
+              "severity": "medium",
+              "html_url": "https://github.com/advisories/GHSA-gpvr-g6gh-9mc2",
+              "fixed_version": "3.11.0"
+            }
+          ]
+        }
+      ],
+      "repos": [
+        {
+          "name": "expressjs/express",
+          "url": "https://github.com/expressjs/express",
+          "archived": false,
+          "stars": 69804,
+          "open_issues": 271,
+          "pushed_at": "2026-12-01T10:19:48Z",
+          "default_branch": "master",
+          "latest_release": {
+            "tag": "v5.3.0",
+            "name": "v5.3.0",
+            "published_at": "2026-10-09T12:50:31Z",
+            "html_url": "https://github.com/expressjs/express/releases/tag/v5.3.0"
+          },
+          "errors": [],
+          "description": "Fast, unopinionated, minimalist web framework for node.",
+          "days_since_push": 18,
+          "flags": []
+        }
+      ],
+      "errors": [],
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 3,
+        "low": 3,
+        "unknown": 0
+      },
+      "advisories_total": 6,
+      "advisories_recent_12m": 0,
+      "recent_severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0
+      },
+      "stale_or_archived": 0,
+      "last_push": "2026-12-01T10:19:48Z",
+      "lowest_latest_release": null,
+      "risk_score": 100,
+      "risk_grade": "A"
+    },
+    {
+      "slug": "pallets-flask",
+      "title": "pallets/flask (Python)",
+      "generated_at": "2026-12-20T08:35:02Z",
+      "deps": [
+        "pip:flask",
+        "pip:jinja2",
+        "github:pallets/flask"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "flask",
+          "advisory_count": 5,
+          "top": [
+            {
+              "id": "GHSA-m2qf-hxjv-5gpq",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-m2qf-hxjv-5gpq",
+              "fixed_version": "2.3.2"
+            },
+            {
+              "id": "GHSA-5wv5-4vpf-pj6m",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-5wv5-4vpf-pj6m",
+              "fixed_version": "1.0"
+            },
+            {
+              "id": "GHSA-562c-5r94-xh97",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-562c-5r94-xh97",
+              "fixed_version": "0.12.3"
+            }
+          ]
+        },
+        {
+          "ecosystem": "pip",
+          "name": "jinja2",
+          "advisory_count": 10,
+          "top": [
+            {
+              "id": "GHSA-8r7q-cvjq-x353",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-8r7q-cvjq-x353",
+              "fixed_version": "2.7.2"
+            },
+            {
+              "id": "GHSA-462w-v97r-4m45",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-462w-v97r-4m45",
+              "fixed_version": "2.10.1"
+            },
+            {
+              "id": "GHSA-hj2j-77xm-mc5v",
+              "severity": "high",
+              "html_url": "https://github.com/advisories/GHSA-hj2j-77xm-mc5v",
+              "fixed_version": "2.8.1"
+            }
+          ]
+        }
+      ],
+      "repos": [
+        {
+          "name": "pallets/flask",
+          "url": "https://github.com/pallets/flask",
+          "archived": false,
+          "stars": 73684,
+          "open_issues": 4,
+          "pushed_at": "2026-10-30T15:05:22Z",
+          "default_branch": "main",
+          "latest_release": {
+            "tag": "3.1.3",
+            "name": "",
+            "published_at": "2026-02-19T05:01:30Z",
+            "html_url": "https://github.com/pallets/flask/releases/tag/3.1.3"
+          },
+          "errors": [],
+          "description": "The Python micro framework for building web applications.",
+          "days_since_push": 50,
+          "flags": []
+        }
+      ],
+      "errors": [],
+      "severity_counts": {
+        "critical": 0,
+        "high": 6,
+        "medium": 7,
+        "low": 2,
+        "unknown": 0
+      },
+      "advisories_total": 15,
+      "advisories_recent_12m": 1,
+      "recent_severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "unknown": 0
+      },
+      "stale_or_archived": 0,
+      "last_push": "2026-10-30T15:05:22Z",
+      "lowest_latest_release": null,
+      "risk_score": 99,
+      "risk_grade": "A"
+    }
+  ]
+}

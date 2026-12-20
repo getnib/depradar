@@ -1,0 +1,79 @@
+{
+  "slug": "lodash",
+  "title": "lodash/lodash (JavaScript)",
+  "generated_at": "2026-12-20T08:35:00Z",
+  "deps": [
+    "npm:lodash",
+    "github:lodash/lodash"
+  ],
+  "packages": [
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "advisory_count": 11,
+      "top": [
+        {
+          "id": "GHSA-jf85-cpcp-j695",
+          "severity": "critical",
+          "html_url": "https://github.com/advisories/GHSA-jf85-cpcp-j695",
+          "fixed_version": "4.17.12"
+        },
+        {
+          "id": "GHSA-r5fr-rjxr-66jc",
+          "severity": "high",
+          "html_url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+          "fixed_version": "4.18.0"
+        },
+        {
+          "id": "GHSA-35jh-r3h4-6jhm",
+          "severity": "high",
+          "html_url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+          "fixed_version": "4.17.21"
+        }
+      ]
+    }
+  ],
+  "repos": [
+    {
+      "name": "lodash/lodash",
+      "url": "https://github.com/lodash/lodash",
+      "archived": false,
+      "stars": 61385,
+      "open_issues": 138,
+      "pushed_at": "2026-10-01T23:04:09Z",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "4.18.1",
+        "name": "4.18.1",
+        "published_at": "2026-04-01T21:01:28Z",
+        "html_url": "https://github.com/lodash/lodash/releases/tag/4.18.1"
+      },
+      "errors": [],
+      "description": "A modern JavaScript utility library delivering modularity, performance, & extras.",
+      "days_since_push": 79,
+      "flags": []
+    }
+  ],
+  "errors": [],
+  "severity_counts": {
+    "critical": 1,
+    "high": 4,
+    "medium": 5,
+    "low": 1,
+    "unknown": 0
+  },
+  "advisories_total": 11,
+  "advisories_recent_12m": 3,
+  "recent_severity_counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 0,
+    "unknown": 0
+  },
+  "stale_or_archived": 0,
+  "last_push": "2026-10-01T23:04:09Z",
+  "lowest_latest_release": null,
+  "risk_score": 80,
+  "risk_grade": "B"
+}

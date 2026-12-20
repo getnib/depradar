@@ -1,0 +1,108 @@
+# DepRadar
+
+**Know what breaks in your dependencies before it does.**
+
+DepRadar is a free GitHub Action that generates a weekly dependency risk, GHSA security-advisory and release digest for your stack — straight from live `api.github.com` data, with no external services and no pip installs (Python 3 standard library only).
+
+- Site: **https://getnib.github.io/depradar/**
+- Sample output: **[docs/sample-report.md](docs/sample-report.md)** ([rendered](https://getnib.github.io/depradar/sample-report.md))
+- Weekly digests produced by the Action in this repo: [`reports/`](reports/)
+
+## What it does
+
+For each entry in your `deps.txt`:
+
+- `pip:<package>` / `npm:<package>` — queries the live GitHub Security Advisory database (`/advisories?ecosystem=…&affects=…`) for known vulnerabilities, with severity, advisory ID + link, summary, publish date and the first patched version.
+- `github:<owner>/<repo>` — checks repository health: archived flag, stars, open issues, last push (stale >365 days is flagged) and latest release.
+
+It writes:
+
+- `REPORT.md` — a human-readable risk table + repository health section.
+- `feed.json` — machine-readable version of the same data for your own dashboards or alerts.
+
+DepRadar exits `0` even on partial data and records any API errors in the report footer.
+
+## Install (2 minutes)
+
+1. Copy [`deps.txt`](deps.txt) into your repo and edit it:
+
+   ```
+   # one dep per line, # comments allowed
+   pip:requests
+   npm:lodash
+   github:psf/requests
+   ```
+
+2. Add `.github/workflows/depradar.yml`:
+
+   ```yaml
+   name: DepRadar weekly digest
+   on:
+     schedule:
+       - cron: '0 6 * * 1'
+     workflow_dispatch:
+   permissions:
+     contents: write
+   jobs:
+     digest:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: getnib/depradar@main
+           with:
+             deps-file: deps.txt
+             report-path: REPORT.md
+         - uses: actions/upload-artifact@v4
+           with:
+             name: depradar-report
+             path: REPORT.md
+   ```
+
+3. Run the workflow (or wait for Monday 06:00 UTC) and open the uploaded `REPORT.md`. See this repo's own [`reports/latest.md`](reports/latest.md) for a real output.
+
+## Inputs & outputs
+
+| Input | Default | Description |
+|---|---|---|
+| `deps-file` | `deps.txt` | Dependency list (`pip:`, `npm:`, `github:owner/repo`, `#` comments) |
+| `report-path` | `REPORT.md` | Markdown report output path |
+| `feed-path` | `feed.json` | Machine-readable JSON feed output path |
+| `github-token` | `${{ github.token }}` | Token for GitHub API requests (rate limits) |
+
+You can also run it locally:
+
+```bash
+GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
+```
+
+## Free vs Pro ($19/mo)
+
+| | Free Action | Pro — $19/mo |
+|---|---|---|
+| Weekly `REPORT.md` + `feed.json` digest | ✅ | ✅ |
+| GHSA advisories for pip/npm + repo health | ✅ | ✅ |
+| Filtered early-warning feed (only what affects your stack, prioritised) | — | ✅ (planned) |
+| Org rollup across all repositories | — | ✅ (planned) |
+| Licence key | — | ✅ (planned) |
+
+**Pro is not on sale yet.** Checkout is coming; join the waitlist and we'll email you when it opens:
+
+👉 **[Join the Pro waitlist](https://github.com/getnib/depradar/issues/new?labels=waitlist&title=Waitlist)** (one-click form, or use the [waitlist issue template](https://github.com/getnib/depradar/issues/new?template=waitlist.yml))
+
+### Founding dependency audit — $9 one-time
+
+Want a human-reviewed snapshot now? **[Request a founding dependency audit](https://github.com/getnib/depradar/issues/new?labels=audit-request&title=Audit+request)** — $9 one-time, a personalized report within 24h. Checkout link coming; we reply in the issue to arrange it.
+
+## Example Org Risk Scorecards
+
+See **[example scorecards](https://getnib.github.io/depradar/scorecards/)** generated from live data for public repos (getnib org + well-known projects) — reproducible with [`scorecards.py`](scorecards.py).
+
+## Honesty notes
+
+- DepRadar is brand new: no users, logos or testimonials are claimed because there are none yet.
+- The advisory data comes from GitHub's public Advisory Database as-is; absence of advisories is not a guarantee of safety.
+- Informational only; always verify before acting. See [Terms](https://getnib.github.io/depradar/terms.html) and [Privacy](https://getnib.github.io/depradar/privacy.html).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

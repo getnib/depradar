@@ -1,0 +1,21 @@
+name: Founding dependency audit request ($9 one-time)
+description: Request a personalized dependency risk report within 24h for your repo or dependency list.
+title: "Audit request: "
+labels: ["audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in the **Founding dependency audit — $9 one-time, personalized report within 24h**.
+        Checkout is coming; submit this form and we'll reply in this issue to confirm details and arrange payment.
+  - type: textarea
+    id: repo_or_deps
+    attributes:
+      label: Repo or deps list
+      description: A public repo URL (e.g. https://github.com/owner/repo) and/or your dependency list (pip:/npm:/github: lines).
+      placeholder: |
+        https://github.com/my-org/my-repo
+        pip:requests
+        npm:lodash
+    validations:
+      required: true

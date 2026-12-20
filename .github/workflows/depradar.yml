@@ -1,0 +1,57 @@
+name: DepRadar weekly digest
+
+on:
+  schedule:
+    # Every Monday 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'depradar.py'
+      - 'deps.txt'
+      - 'action.yml'
+      - '.github/workflows/depradar.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run DepRadar action
+        uses: ./
+        with:
+          deps-file: deps.txt
+          report-path: REPORT.md
+          feed-path: feed.json
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: depradar-report
+          path: |
+            REPORT.md
+            feed.json
+
+      - name: Commit report to reports/
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          cp REPORT.md "reports/$(date -u +%Y-%m-%d).md"
+          cp REPORT.md reports/latest.md
+          cp feed.json reports/latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if git diff --cached --quiet; then
+            echo "No report changes to commit"
+          else
+            git commit -m "chore(reports): weekly DepRadar digest $(date -u +%Y-%m-%d)"
+            git push
+          fi

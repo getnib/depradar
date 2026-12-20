@@ -1,0 +1,82 @@
+{
+  "slug": "getnib",
+  "title": "getnib (org)",
+  "generated_at": "2026-12-20T08:34:56Z",
+  "deps": [
+    "github:getnib/nib",
+    "github:getnib/homebrew-tap",
+    "github:getnib/depradar"
+  ],
+  "packages": [],
+  "repos": [
+    {
+      "name": "getnib/nib",
+      "url": "https://github.com/getnib/nib",
+      "archived": false,
+      "stars": 2,
+      "open_issues": 1,
+      "pushed_at": "2026-12-20T08:15:59Z",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v0.3.2",
+        "name": "nib v0.3.2",
+        "published_at": "2026-12-20T08:10:40Z",
+        "html_url": "https://github.com/getnib/nib/releases/tag/v0.3.2"
+      },
+      "errors": [],
+      "description": "The Bitter Lesson for AI agents: a minimal coding-agent harness \u2014 one binary, one bash tool, editable transcripts, a cost meter, and self-modifying multi-agent swarms. Bench (dev-split-8, n=8, QC): nib 0.3.0 8/8 @ $0.0173\u20130.0183/task vs opencode 1.17.12 4/8\u20135/8 @ $0.0272\u20130.0326; frontier 0.50 @ $0.0123 \u2192 1.00 @ $0.0173.",
+      "days_since_push": 0,
+      "flags": []
+    },
+    {
+      "name": "getnib/homebrew-tap",
+      "url": "https://github.com/getnib/homebrew-tap",
+      "archived": false,
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-18T09:53:09Z",
+      "default_branch": "main",
+      "latest_release": null,
+      "errors": [],
+      "description": "Homebrew formulae for getnib tools",
+      "days_since_push": 1,
+      "flags": []
+    },
+    {
+      "name": "getnib/depradar",
+      "url": "https://github.com/getnib/depradar",
+      "archived": false,
+      "stars": 0,
+      "open_issues": 0,
+      "pushed_at": "2026-12-20T08:30:39Z",
+      "default_branch": "main",
+      "latest_release": null,
+      "errors": [],
+      "description": "Free GitHub Action: weekly dependency risk, security-advisory and release digest for your stack",
+      "days_since_push": 0,
+      "flags": []
+    }
+  ],
+  "errors": [],
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "unknown": 0
+  },
+  "advisories_total": 0,
+  "advisories_recent_12m": 0,
+  "recent_severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "unknown": 0
+  },
+  "stale_or_archived": 0,
+  "last_push": "2026-12-20T08:30:39Z",
+  "lowest_latest_release": null,
+  "risk_score": 100,
+  "risk_grade": "A"
+}

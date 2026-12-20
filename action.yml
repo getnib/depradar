@@ -1,0 +1,33 @@
+name: 'DepRadar'
+description: 'Weekly dependency risk, GHSA security-advisory and release digest from live GitHub data'
+branding:
+  icon: 'radar'
+  color: 'blue'
+inputs:
+  deps-file:
+    description: 'Path to the dependency list (pip:/npm:/github: entries, # comments)'
+    required: false
+    default: 'deps.txt'
+  report-path:
+    description: 'Path of the Markdown report to write'
+    required: false
+    default: 'REPORT.md'
+  feed-path:
+    description: 'Path of the machine-readable JSON feed to write'
+    required: false
+    default: 'feed.json'
+  github-token:
+    description: 'Token used for GitHub API requests (higher rate limits)'
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Run DepRadar
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        python3 "${{ github.action_path }}/depradar.py" "${{ inputs.deps-file }}" \
+          --report-path "${{ inputs.report-path }}" \
+          --feed-path "${{ inputs.feed-path }}"

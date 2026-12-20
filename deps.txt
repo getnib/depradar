@@ -1,0 +1,18 @@
+# DepRadar sample dependency list
+# Format: ecosystem:name  (# starts a comment)
+# Supported ecosystems: pip, npm, github (github:owner/repo)
+
+# Python packages
+pip:requests
+pip:urllib3
+pip:jinja2
+
+# npm packages
+npm:lodash
+npm:express
+npm:axios
+
+# GitHub repos (health + latest release)
+github:psf/requests
+github:lodash/lodash
+github:getnib/depradar
