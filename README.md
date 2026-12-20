@@ -5,7 +5,7 @@
 DepRadar is a free GitHub Action that generates a weekly dependency risk, GHSA security-advisory and release digest for your stack — straight from live `api.github.com` data, with no external services and no pip installs (Python 3 standard library only).
 
 - Site: **https://getnib.github.io/depradar/**
-- Sample output: **[docs/sample-report.md](docs/sample-report.md)** ([rendered](https://getnib.github.io/depradar/sample-report.md))
+- Sample output: **[docs/sample-report.md](docs/sample-report.md)** ([rendered](https://getnib.github.io/depradar/sample-report.html)) — a real digest of the public repo `Python-Markdown/markdown` (deps pulled from its public SBOM), 23 advisories across 12 packages
 - Weekly digests produced by the Action in this repo: [`reports/`](reports/)
 
 ## What it does
@@ -48,7 +48,7 @@ DepRadar exits `0` even on partial data and records any API errors in the report
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v4
-         - uses: getnib/depradar@main
+         - uses: getnib/depradar@v1
            with:
              deps-file: deps.txt
              report-path: REPORT.md
@@ -67,6 +67,7 @@ DepRadar exits `0` even on partial data and records any API errors in the report
 | `deps-file` | `deps.txt` | Dependency list (`pip:`, `npm:`, `github:owner/repo`, `#` comments) |
 | `report-path` | `REPORT.md` | Markdown report output path |
 | `feed-path` | `feed.json` | Machine-readable JSON feed output path |
+| `commit-report` | `false` | If `true`, commit the report to `reports/` (dated file + `latest.md`/`latest.json`) and push (needs `contents: write`) |
 | `github-token` | `${{ github.token }}` | Token for GitHub API requests (rate limits) |
 
 You can also run it locally:
@@ -77,21 +78,28 @@ GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 
 ## Free vs Pro ($19/mo)
 
-| | Free Action | Pro — $19/mo |
+| | | Free Action | Pro — $19/mo |
 |---|---|---|
 | Weekly `REPORT.md` + `feed.json` digest | ✅ | ✅ |
 | GHSA advisories for pip/npm + repo health | ✅ | ✅ |
 | Filtered early-warning feed (only what affects your stack, prioritised) | — | ✅ (planned) |
 | Org rollup across all repositories | — | ✅ (planned) |
 | Licence key | — | ✅ (planned) |
+| Monthly re-run delivered as an issue/PR in your own repo | — | ✅ (planned) |
+
+**Why not just Dependabot / `pip-audit` / `npm audit`?** Those tools list GHSA advisories. DepRadar's report tells you (1) **what to upgrade first** — risk-ranked, not a flat CVE dump; (2) **breaking changes** pulled from release notes/changelogs; (3) **abandoned or single-maintainer dependencies**; (4) **transitive exposure** — what pulls risky packages in. Pro extends this to a monthly re-run delivered as an issue/PR in your repo.
 
 **Pro is not on sale yet.** Checkout is coming; join the waitlist and we'll email you when it opens:
 
-👉 **[Join the Pro waitlist](https://github.com/getnib/depradar/issues/new?labels=waitlist&title=Waitlist)** (one-click form, or use the [waitlist issue template](https://github.com/getnib/depradar/issues/new?template=waitlist.yml))
+👉 **[Join the Pro waitlist](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Waitlist)** (one-click form, or use the [waitlist issue template](https://github.com/getnib/depradar/issues/new?template=waitlist.yml))
 
-### Founding dependency audit — $9 one-time
+### Dependency Risk Report & Upgrade Plan — $9 one-time
 
-Want a human-reviewed snapshot now? **[Request a founding dependency audit](https://github.com/getnib/depradar/issues/new?labels=audit-request&title=Audit+request)** — $9 one-time, a personalized report within 24h. Checkout link coming; we reply in the issue to arrange it.
+Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Audit+request)** — $9 one-time. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
+
+- Scope: **public repos only** — the form asks only for the repo URL (`owner/repo`). No manifests, versions or secrets needed.
+- Delivery: an **unlisted link** to your report within 24h.
+- Checkout link coming; we reply in the issue to arrange it.
 
 ## Example Org Risk Scorecards
 

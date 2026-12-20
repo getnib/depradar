@@ -11,6 +11,7 @@ on:
       - 'depradar.py'
       - 'deps.txt'
       - 'action.yml'
+      - 'scorecards.py'
       - '.github/workflows/depradar.yml'
 
 permissions:
@@ -26,6 +27,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Run DepRadar action
         uses: ./
@@ -33,6 +37,7 @@ jobs:
           deps-file: deps.txt
           report-path: REPORT.md
           feed-path: feed.json
+          commit-report: 'true'
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload report artifacts
@@ -42,25 +47,3 @@ jobs:
           path: |
             REPORT.md
             feed.json
-
-      - name: Commit report to reports/
-        run: |
-          set -euo pipefail
-          mkdir -p reports
-          cp REPORT.md "reports/$(date -u +%Y-%m-%d).md"
-          cp REPORT.md reports/latest.md
-          cp feed.json reports/latest.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports
-          if git diff --cached --quiet; then
-            echo "No report changes to commit"
-          else
-            git commit -m "chore(reports): weekly DepRadar digest $(date -u +%Y-%m-%d)"
-            # Another run may have pushed a report commit meanwhile; rebase then retry.
-            for attempt in 1 2 3; do
-              if git push; then break; fi
-              git -c rebase.autoStash=true pull --rebase -X theirs origin main || true
-              if [ "$attempt" = "3" ]; then echo "push failed after 3 attempts"; exit 1; fi
-            done
-          fi

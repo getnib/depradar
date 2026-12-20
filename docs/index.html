@@ -93,7 +93,8 @@ footer a{color:var(--mut)}
       <div class="card"><span class="num">2</span><h3>Weekly digest, generated live</h3><p class="mut">The Action queries live <code>api.github.com</code>: GHSA advisories per package (severity, advisory ID + link, summary, publish date, fixed version) and repo health (archived, stars, open issues, last push, latest release).</p></div>
       <div class="card"><span class="num">3</span><h3>Report in your repo</h3><p class="mut">You get <code>REPORT.md</code> (risk table + repo health) and <code>feed.json</code> (machine readable), uploaded as a workflow artifact and committed to <code>reports/</code>. Partial data never fails the run — errors are listed in a footer.</p></div>
     </div>
-    <p class="note">Real output: <a href="sample-report.html">rendered sample report</a> · <a href="sample-report.md">sample-report.md</a> · weekly digests run in the <a href="https://github.com/getnib/depradar/tree/main/reports">repo's reports/ folder</a>.</p>
+    <p class="note"><strong>Why not just Dependabot / pip-audit / npm audit?</strong> Those list GHSA advisories. DepRadar tells you <strong>(1) what to upgrade first</strong> (risk-ranked, not a flat CVE dump), <strong>(2) breaking changes</strong> from release notes/changelogs, <strong>(3) abandoned or single-maintainer dependencies</strong>, and <strong>(4) transitive exposure</strong>. Pro adds a monthly re-run delivered as an issue/PR in your repo.</p>
+    <p class="note">Real output: <a href="sample-report.html">rendered sample report</a> · <a href="sample-report.md">sample-report.md</a> (a real digest of <a href="https://github.com/Python-Markdown/markdown">Python-Markdown/markdown</a>, generated from its public dependency-graph SBOM) · weekly digests run in the <a href="https://github.com/getnib/depradar/tree/main/reports">repo's reports/ folder</a>.</p>
   </div>
 </section>
 
@@ -117,27 +118,29 @@ footer a{color:var(--mut)}
         <div class="price">$19<small> / month</small></div>
         <ul>
           <li>Everything in Free</li>
+          <li>Monthly re-run delivered as an issue/PR in your own repo</li>
           <li>Filtered early-warning feed — only what affects your stack, prioritised</li>
           <li>Org rollup across all repositories</li>
           <li>Licence key</li>
         </ul>
         <div class="cta">
-          <a class="btn ghost" href="https://github.com/getnib/depradar/issues/new?labels=waitlist&amp;title=Waitlist">Join waitlist</a>
+          <a class="btn ghost" href="https://github.com/getnib/depradar/issues/new?template=waitlist.yml&amp;title=Waitlist">Join waitlist</a>
           <p class="note">Checkout is coming — waitlist signups get first access and founding pricing.</p>
         </div>
       </div>
       <div class="plan audit">
-        <h3>Founding dependency audit <span class="badge">one-time</span></h3>
+        <h3>Dependency Risk Report &amp; Upgrade Plan <span class="badge">one-time</span></h3>
         <div class="price">$9<small> one-time</small></div>
         <ul>
-          <li>Personalized dependency risk report</li>
-          <li>Delivered within 24 hours</li>
-          <li>Human-reviewed advisories + upgrade advice</li>
-          <li>Founding price — limited to early users</li>
+          <li>What to upgrade first</li>
+          <li>Breaking changes pulled from release notes/changelogs</li>
+          <li>Abandoned / single-maintainer dependencies</li>
+          <li>Transitive exposure</li>
+          <li>Delivered as an unlisted link within 24h</li>
         </ul>
         <div class="cta">
-          <a class="btn gold" href="https://github.com/getnib/depradar/issues/new?labels=audit-request&amp;title=Audit+request">Request audit — $9</a>
-          <p class="note">Checkout link coming — open the issue with your repo or deps list and we reply there to arrange it.</p>
+          <a class="btn gold" href="https://github.com/getnib/depradar/issues/new?template=audit-request.yml&amp;title=Audit+request">Request report — $9</a>
+          <p class="note">Not a security audit — a prioritization and upgrade plan from public data. Scope: public repos only; the form asks only for the repo URL. Checkout link coming — we reply in the issue.</p>
         </div>
       </div>
     </div>
@@ -161,7 +164,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: getnib/depradar@main
+      - uses: getnib/depradar@v1
         with:
           deps-file: deps.txt
           report-path: REPORT.md

@@ -1,21 +1,20 @@
-name: Founding dependency audit request ($9 one-time)
-description: Request a personalized dependency risk report within 24h for your repo or dependency list.
+name: Dependency Risk Report & Upgrade Plan ($9 one-time)
+description: Request a prioritized dependency risk report and upgrade plan from public data (public repos only).
 title: "Audit request: "
 labels: ["audit-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in the **Founding dependency audit — $9 one-time, personalized report within 24h**.
-        Checkout is coming; submit this form and we'll reply in this issue to confirm details and arrange payment.
-  - type: textarea
-    id: repo_or_deps
+        **Dependency Risk Report & Upgrade Plan — $9 one-time.**
+        Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes/changelogs, abandoned or single-maintainer dependencies, and transitive exposure.
+
+        Scope: **public repos only**. Delivery: an unlisted link to your report within 24h. Checkout link coming — we'll reply in this issue to confirm and arrange payment.
+  - type: input
+    id: repo
     attributes:
-      label: Repo or deps list
-      description: A public repo URL (e.g. https://github.com/owner/repo) and/or your dependency list (pip:/npm:/github: lines).
-      placeholder: |
-        https://github.com/my-org/my-repo
-        pip:requests
-        npm:lodash
+      label: Public repo URL (owner/repo)
+      description: Only the public repository URL is needed — do not paste manifests, versions or secrets.
+      placeholder: https://github.com/owner/repo
     validations:
       required: true

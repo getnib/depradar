@@ -16,8 +16,12 @@ inputs:
     description: 'Path of the machine-readable JSON feed to write'
     required: false
     default: 'feed.json'
+  commit-report:
+    description: 'If true, commit the report into reports/ (dated file + latest.md/latest.json) and push to the current branch'
+    required: false
+    default: 'false'
   github-token:
-    description: 'Token used for GitHub API requests (higher rate limits)'
+    description: 'Token used for GitHub API requests and (when commit-report is true) pushing the report commit'
     required: false
     default: ${{ github.token }}
 runs:
@@ -31,3 +35,37 @@ runs:
         python3 "${{ github.action_path }}/depradar.py" "${{ inputs.deps-file }}" \
           --report-path "${{ inputs.report-path }}" \
           --feed-path "${{ inputs.feed-path }}"
+
+    - name: Job summary
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.report-path }}" ]; then
+          cat "${{ inputs.report-path }}" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Commit report to reports/
+      if: ${{ inputs.commit-report == 'true' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        mkdir -p reports
+        cp "${{ inputs.report-path }}" "reports/$(date -u +%Y-%m-%d).md"
+        cp "${{ inputs.report-path }}" reports/latest.md
+        cp "${{ inputs.feed-path }}" reports/latest.json
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -f reports
+        if git diff --cached --quiet; then
+          echo "No report changes to commit"
+          exit 0
+        fi
+        git commit -m "chore(reports): DepRadar digest $(date -u +%Y-%m-%d)"
+        # Another run may have pushed a report commit meanwhile; rebase (keeping
+        # our freshly generated report on conflict) and retry the push.
+        for attempt in 1 2 3; do
+          if git push; then exit 0; fi
+          git -c rebase.autoStash=true pull --rebase -X theirs origin "${GITHUB_REF_NAME:-main}" || true
+          if [ "$attempt" = "3" ]; then echo "push failed after 3 attempts"; exit 1; fi
+        done
