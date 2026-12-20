@@ -6,10 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; list $29).**
+        **Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; planned price $29).**
         Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes/changelogs, abandoned or single-maintainer dependencies, and transitive exposure.
 
-        Scope: **public repos only**. Delivery: an unlisted link to your report within 24h.
+        Scope: **public repos only**. Delivery: an unlisted link to your report within 24h — an unlisted link is public to anyone who has the URL. The report is a plan from public data, not execution-verified. **7-day refund, no questions asked** — just reply in this issue.
         **Reservation only — no payment is taken today.** We reply in this issue to confirm scope, and send a checkout link when it is live.
   - type: input
     id: repo
