@@ -2,8 +2,16 @@
   "schema": "depradar.reservations.index.v1",
   "namespace": "test",
   "excluded_from_real_count": true,
-  "count": 1,
+  "count": 2,
   "reservations": [
+    {
+      "repo": "getnib/depradar",
+      "slug": "getnib__depradar",
+      "issue_number": 3,
+      "issue_url": "https://github.com/getnib/depradar/issues/3",
+      "author": "0xcindersec",
+      "reserved_at": "2026-12-20T11:08:10Z"
+    },
     {
       "repo": "getnib/nib",
       "slug": "getnib__nib",
@@ -13,5 +21,5 @@
       "reserved_at": "2026-12-20T11:06:01Z"
     }
   ],
-  "updated_at": "2026-12-20T11:06:01Z"
+  "updated_at": "2026-12-20T11:08:10Z"
 }

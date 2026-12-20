@@ -1,0 +1,22 @@
+{
+  "schema": "depradar.reservation.v1",
+  "namespace": "test",
+  "excluded_from_real_count": true,
+  "test": true,
+  "repo": "getnib/depradar",
+  "slug": "getnib__depradar",
+  "issue_number": 3,
+  "issue_url": "https://github.com/getnib/depradar/issues/3",
+  "author": "0xcindersec",
+  "issue_created_at": "2026-12-20T11:07:58Z",
+  "reserved_at": "2026-12-20T11:08:10Z",
+  "status": "reserved",
+  "price": {
+    "currency": "USD",
+    "founding_price_usd": 19,
+    "planned_price_usd": 29,
+    "billing": "one-time",
+    "payment_taken": false
+  },
+  "payment_taken": false
+}
