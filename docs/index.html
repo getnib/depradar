@@ -63,6 +63,7 @@ footer a{color:var(--mut)}
       <a class="lnk" href="#pricing">Pricing</a>
       <a class="lnk" href="#install">Install</a>
       <a class="lnk" href="sample-report.html">Sample report</a>
+      <a class="lnk" href="worked-example.html">Worked example</a>
       <a class="lnk" href="scorecards/index.html">Scorecards</a>
       <a class="lnk" href="https://github.com/getnib/depradar">GitHub</a>
     </nav>
@@ -77,6 +78,7 @@ footer a{color:var(--mut)}
     <a class="btn primary" href="#install">Install the free Action</a>
     <a class="btn ghost" href="sample-report.html">See the real sample report</a>
     <a class="btn ghost" href="scorecards/index.html">See example scorecards</a>
+    <a class="btn ghost" href="worked-example.html">Worked example on our own repo</a>
   </div>
   <div class="kv">
     <span><b>MIT</b> licensed Action</span>
@@ -94,7 +96,7 @@ footer a{color:var(--mut)}
       <div class="card"><span class="num">3</span><h3>Report in your repo</h3><p class="mut">You get <code>REPORT.md</code> (risk table + repo health) and <code>feed.json</code> (machine readable), uploaded as a workflow artifact and committed to <code>reports/</code>. Partial data never fails the run — errors are listed in a footer.</p></div>
     </div>
     <p class="note"><strong>Why not just Dependabot / pip-audit / npm audit?</strong> Those list GHSA advisories. DepRadar tells you <strong>(1) what to upgrade first</strong> (risk-ranked, not a flat CVE dump), <strong>(2) breaking changes</strong> from release notes/changelogs, <strong>(3) abandoned or single-maintainer dependencies</strong>, and <strong>(4) transitive exposure</strong>. Pro adds a monthly re-run delivered as an issue/PR in your repo.</p>
-    <p class="note">Real output: <a href="sample-report.html">rendered sample report</a> · <a href="sample-report.md">sample-report.md</a> (a real digest of <a href="https://github.com/Python-Markdown/markdown">Python-Markdown/markdown</a>, generated from its public dependency-graph SBOM) · weekly digests run in the <a href="https://github.com/getnib/depradar/tree/main/reports">repo's reports/ folder</a>.</p>
+    <p class="note">Real output: <a href="sample-report.html">rendered sample report</a> · <a href="sample-report.md">sample-report.md</a> (a real digest of <a href="https://github.com/Python-Markdown/markdown">Python-Markdown/markdown</a>, generated from its public dependency-graph SBOM) · <a href="worked-example.html">worked remediation example on our own repo getnib/nib</a> (98 locked crates scanned, 0 applicable advisories, 17 unpinned CI action refs, proposed diff + limitations) · weekly digests run in the <a href="https://github.com/getnib/depradar/tree/main/reports">repo's reports/ folder</a>.</p>
   </div>
 </section>
 
@@ -142,6 +144,7 @@ footer a{color:var(--mut)}
           <a class="btn gold" href="https://github.com/getnib/depradar/issues/new?template=audit-request.yml&amp;title=Report+request">Reserve a report — $19</a>
           <p class="note">Not a security audit — a prioritization and upgrade plan from public data. Scope: public repos only; the form asks only for the repo URL. Reservation only — no payment is taken today; we reply in the issue and send a checkout link when it is live. 7-day refund, no questions asked. The report is a plan from public data — not an execution-verified fix.</p>
           <p class="note"><a href="sample-upgrade-plan.html">See a full sample report →</a> (real report for the public repo Python-Markdown/markdown: 45-package SBOM, 12 ranked upgrades, quoted breaking-change notes).</p>
+          <p class="note"><a href="worked-example.html">See a worked remediation example →</a> on our own public repo <a href="https://github.com/getnib/nib">getnib/nib</a>: real inputs, proposed change (pinned action SHAs + upgrade table), limitations, and a $29 reservation CTA.</p>
         </div>
       </div>
     </div>

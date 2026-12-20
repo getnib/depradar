@@ -1,0 +1,8 @@
+{
+  "schema": "depradar.reservations.index.v1",
+  "namespace": "test",
+  "excluded_from_real_count": true,
+  "count": 0,
+  "reservations": [],
+  "updated_at": "2026-12-20T10:00:00Z"
+}

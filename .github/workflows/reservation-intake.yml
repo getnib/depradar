@@ -1,0 +1,60 @@
+name: Reservation intake
+
+# Durable intake for Dependency Risk Report & Upgrade Plan reservations submitted
+# through the GitHub issue form (template: audit-request.yml).
+# - parses the repo URL from the issue-form body and validates it is a public repo
+# - writes a durable record committed under reservations/ (reservations/test/ for
+#   issues labelled test-reservation / titled [test], excluded from real counts)
+# - dedups by normalized owner/repo: first reservation wins, later issues get the
+#   duplicate-reservation label + a pointer to the original (never double counted)
+# - idempotent on edited/labeled events: no file or comment churn
+
+on:
+  issues:
+    types: [opened, edited, labeled, reopened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reservation-intake
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: contains(github.event.issue.labels.*.name, 'audit-request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Record reservation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python3 scripts/record_reservation.py
+
+      - name: Commit durable record
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reservations
+          if git diff --cached --quiet; then
+            echo "No reservation files changed (idempotent run)."
+            exit 0
+          fi
+          git commit -m "chore(reservations): record reservation for issue #${{ github.event.issue.number }} [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Reservation record pushed."
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "Failed to push reservation record" >&2
+          exit 1

@@ -104,6 +104,10 @@ Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report
 - Checkout link coming; we reply in the issue to arrange it.
 - Sample: **[See a full sample report →](docs/sample-upgrade-plan.md)** ([rendered](https://getnib.github.io/depradar/sample-upgrade-plan.html)) — a complete report for the same public repo as the free digest (`Python-Markdown/markdown`): 12 ranked upgrades with effort estimates, 24 breaking-change quotes from upstream release notes, stale/single-maintainer evidence with dates, and transitive chains from its 45-package SBOM.
 
+## Worked remediation example (our own repo)
+
+See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://getnib.github.io/depradar/worked-example.html)) — a real worked example on our own public repo [`getnib/nib`](https://github.com/getnib/nib): inputs (98 locked crates + 17 workflow action refs), findings (0 applicable GHSA advisories across 98 locked crates; 14 near-misses explained; all 17 Actions refs unpinned and 1–4 majors behind), a concrete proposed change (pin to commit SHAs; upgrade table), explicit limitations (plan from public data, not execution-verified), and the $29 reservation CTA.
+
 ## Example Org Risk Scorecards
 
 See **[example scorecards](https://getnib.github.io/depradar/scorecards/)** generated from live data for public repos (getnib org + well-known projects) — reproducible with [`scorecards.py`](scorecards.py).
