@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DepRadar — Know what breaks in your dependencies before it does</title>
-<meta name="description" content="Free GitHub Action for public and private repos: weekly dependency risk, GHSA security-advisory and release digest, and a $19 founding / $29 standard one-time human-reviewed upgrade plan.">
+<meta name="description" content="Free GitHub Action: weekly dependency risk, GHSA security-advisory and release digest, plus a $19 founding / $29 standard one-time human-reviewed upgrade plan (public repos today).">
 <style>
 :root{--bg:#0b1020;--card:#141a2e;--ink:#e8ecf7;--mut:#9aa4bf;--acc:#4cc9f0;--acc2:#7b61ff;--line:#2a3350;--ok:#3ddc97}
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ footer a{color:var(--mut)}
     <a class="btn ghost" href="sample-report.html">See the free sample report</a>
     <a class="btn ghost" href="worked-example.html">Worked example on our own repo</a>
   </div>
-  <p class="note">$19 founding price (standard $29) one-time, human-reviewed — <a href="worked-example.html">see a worked remediation example</a> first. Works for private repos too: <a href="#private">what is public and what is not →</a></p>
+  <p class="note">$19 founding price (standard $29) one-time, human-reviewed — <a href="worked-example.html">see a worked remediation example</a> first. Public repos only today for the paid report: <a href="#private">what is public and what is not →</a></p>
   <div class="kv">
     <span><b>MIT</b> licensed Action</span>
     <span><b>Python stdlib</b> only — no pip installs</span>
@@ -125,12 +125,12 @@ footer a{color:var(--mut)}
           <li>Breaking changes pulled from release notes/changelogs</li>
           <li>Abandoned / single-maintainer dependencies</li>
           <li>Transitive exposure</li>
-          <li>Delivered within 24h — <strong>public repo:</strong> an unlisted link (public to anyone who has the URL); <strong>private repo:</strong> an email link once checkout is live (until then we reply in your issue with a private delivery option)</li>
+          <li>Delivered within 24h as an unlisted link — public to anyone who has the URL (public repos only today; private-repo reports planned, pending terms approval)</li>
           <li><strong>Works for private repos</strong> — the free Action runs inside your own CI with your own <code>GITHUB_TOKEN</code>, so nothing leaves your repo</li>
         </ul>
         <div class="cta">
           <a class="btn gold" href="https://github.com/getnib/depradar/issues/new?template=audit-request.yml&amp;title=Report+request">Reserve a report — $19 founding</a>
-          <p class="note"><strong>Works for private repos.</strong> The free Action runs inside your own CI (nothing leaves your repo). The $19 human-reviewed report uses your repo's dependency data — today via its public SBOM, or the <code>REPORT.md</code> the Action generates in your private repo. Never a manifest, secret or source file.</p>
+          <p class="note"><strong>Public repos only today.</strong> The free Action runs anywhere in your own CI (nothing leaves your repo). The $19 human-reviewed report uses the repo's public SBOM and public release notes. Private-repo reports are planned, pending terms approval. Never a manifest, secret or source file.</p>
           <p class="note"><strong>$19 founding price for the first 25 reservations (standard $29 one-time after)</strong> — reserve now and we reply within 1 business day; you pay only when checkout opens, and your 7-day refund window starts when your report is delivered. We never ask for your repo contents, only its URL. <strong>Reservation only — no payment is taken today.</strong> Not a security audit — a prioritization and upgrade plan; the report is a plan from public data, not an execution-verified fix.</p>
           <p class="note"><a href="sample-upgrade-plan.html">See a full sample report →</a> (real report for the public repo Python-Markdown/markdown: 45-package SBOM, 12 ranked upgrades, quoted breaking-change notes).</p>
           <p class="note"><a href="worked-example.html">See a worked remediation example →</a> on our own public repo <a href="https://github.com/getnib/nib">getnib/nib</a>: real inputs, proposed change (pinned action SHAs + upgrade table), limitations, and the $19 founding / $29 standard reservation CTA.</p>
@@ -150,7 +150,7 @@ footer a{color:var(--mut)}
       <li><strong>Your reservation is a public GitHub issue.</strong> It shows only what you type there — recommended: the repo URL <code>owner/repo</code> (you can ask us to delete the issue at any time). Never paste manifests, code or secrets.</li>
       <li><strong>What the paid report uses:</strong> for a public repo, its public SBOM and public release notes; for a private repo, only the dependency data you choose to share from the Action's <code>REPORT.md</code> / <code>feed.json</code>. Never a manifest, secret or source file.</li>
       <li><strong>Public-repo report:</strong> delivered within 24h as an unlisted link — unlisted means public to anyone who has the URL.</li>
-      <li><strong>Private-repo report:</strong> delivered by email link once checkout is live; until then we reply in your issue with a private delivery option. We do not publish private-repo reports or repo names.</li>
+      <li><strong>Private-repo report:</strong> planned — pending terms approval (not offered today). The reservation form is a public GitHub issue: never post private repo names or emails there.</li>
     </ul>
   </div>
 </section>
