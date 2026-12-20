@@ -1,0 +1,24 @@
+{
+  "schema": "depradar.reservation.v1",
+  "namespace": "test",
+  "excluded_from_real_count": true,
+  "test": true,
+  "repo": "psf/requests",
+  "slug": "psf__requests",
+  "issue_number": 8,
+  "issue_url": "https://github.com/getnib/depradar/issues/8",
+  "author": "0xcindersec",
+  "issue_created_at": "2026-12-20T11:34:39Z",
+  "reserved_at": "2026-12-20T11:34:49Z",
+  "status": "reserved",
+  "visibility": "public",
+  "verified_public_repo": true,
+  "price": {
+    "currency": "USD",
+    "founding_price_usd": 19,
+    "standard_price_usd": 29,
+    "billing": "one-time",
+    "payment_taken": false
+  },
+  "payment_taken": false
+}

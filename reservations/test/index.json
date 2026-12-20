@@ -2,7 +2,7 @@
   "schema": "depradar.reservations.index.v1",
   "namespace": "test",
   "excluded_from_real_count": true,
-  "count": 3,
+  "count": 4,
   "reservations": [
     {
       "repo": "acme-corp/private-repo-205",
@@ -27,7 +27,15 @@
       "issue_url": "https://github.com/getnib/depradar/issues/1",
       "author": "0xcindersec",
       "reserved_at": "2026-12-20T11:06:01Z"
+    },
+    {
+      "repo": "psf/requests",
+      "slug": "psf__requests",
+      "issue_number": 8,
+      "issue_url": "https://github.com/getnib/depradar/issues/8",
+      "author": "0xcindersec",
+      "reserved_at": "2026-12-20T11:34:49Z"
     }
   ],
-  "updated_at": "2026-12-20T11:32:54Z"
+  "updated_at": "2026-12-20T11:34:49Z"
 }
