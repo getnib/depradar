@@ -22,6 +22,10 @@ It writes:
 
 DepRadar exits `0` even on partial data and records any API errors in the report footer.
 
+## Questions / report delivery
+
+Contact: **0xcindersec@gmail.com** (email is the delivery/questions channel; reservation issues stay public with the repo URL only).
+
 ## Install (2 minutes)
 
 1. Copy [`deps.txt`](deps.txt) into your repo and edit it:
