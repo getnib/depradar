@@ -2,7 +2,16 @@
   "schema": "depradar.reservations.index.v1",
   "namespace": "test",
   "excluded_from_real_count": true,
-  "count": 0,
-  "reservations": [],
-  "updated_at": "2026-12-20T10:00:00Z"
+  "count": 1,
+  "reservations": [
+    {
+      "repo": "getnib/nib",
+      "slug": "getnib__nib",
+      "issue_number": 1,
+      "issue_url": "https://github.com/getnib/depradar/issues/1",
+      "author": "0xcindersec",
+      "reserved_at": "2026-12-20T11:06:01Z"
+    }
+  ],
+  "updated_at": "2026-12-20T11:06:01Z"
 }
