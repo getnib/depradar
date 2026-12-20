@@ -1,21 +1,26 @@
-name: Reserve a Dependency Risk Report & Upgrade Plan ($19 one-time)
-description: Reserve a prioritized dependency risk report and upgrade plan from public data (public repos only). No payment is taken today.
+name: Reserve a Dependency Risk Report & Upgrade Plan ($19 founding / $29 standard one-time)
+description: Reserve a prioritized dependency risk report and upgrade plan for a public OR private repo. $19 founding price for the first 25 reservations, $29 standard after. No payment is taken today.
 title: "Report request: "
 labels: ["audit-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Dependency Risk Report & Upgrade Plan — $19 one-time (founding price for the first 25 reservations; $29 standard after).**
+        **Dependency Risk Report & Upgrade Plan — $19 one-time founding price for the first 25 reservations · $29 standard one-time after.**
         Not a security audit — a prioritization and upgrade plan: what to upgrade first, breaking changes from release notes/changelogs, abandoned or single-maintainer dependencies, and transitive exposure.
 
-        Scope: **public repos only** today. Delivery: an unlisted link to your report within 24h — an unlisted link is public to anyone who has the URL. The report is a plan from public data, not execution-verified. **7-day refund, no questions asked** — just reply in this issue. (Private-repo reports are planned, pending terms approval.)
-        **Reservation only — no payment is taken today.** We reply in this issue to confirm scope, and send a checkout link when it is live.
+        **Works for public and private repos.** The free DepRadar Action runs inside your own CI with your own `GITHUB_TOKEN` — no DepRadar backend, so no code leaves your repo. The paid report uses your repo's dependency data: today via its public SBOM, or the `REPORT.md` the Action generates in your private repo. Never a manifest, secret or source file.
+
+        **Delivery within 24h:** public repo → unlisted link (unlisted means public to anyone who has the URL); private repo → email link once checkout is live (until then we reply in your issue with a private delivery option). We do not publish private-repo reports or repo names.
+
+        **Reservation only — no payment is taken today.** We reply within 1 business day; you pay only when checkout opens, and your 7-day refund window starts when your report is delivered.
+
+        This issue is **public**: it shows only the repo URL you enter below (ask us to delete the issue any time). Do not paste manifests, versions, private code or secrets.
   - type: input
     id: repo
     attributes:
-      label: Public repo URL (owner/repo)
-      description: Only the public repository URL is needed — do not paste manifests, versions or secrets.
+      label: Repo URL (owner/repo) — public or private
+      description: Only the repository URL is needed. Do not paste manifests, versions, private code or secrets.
       placeholder: https://github.com/owner/repo
     validations:
       required: true
