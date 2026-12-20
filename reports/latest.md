@@ -1,6 +1,6 @@
 # DepRadar report
 
-> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at 2026-12-20T08:49:25Z.
+> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at 2026-12-20T08:50:13Z.
 
 **Summary:** 9 packages/repos checked · 87 advisories found (critical: 2, high: 28, medium: 53, low: 4) · 0 errors
 
