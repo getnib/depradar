@@ -100,6 +100,7 @@ Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report
 - Scope: **public repos only** — the form asks only for the repo URL (`owner/repo`). No manifests, versions or secrets needed.
 - Delivery: an **unlisted link** to your report within 24h.
 - Checkout link coming; we reply in the issue to arrange it.
+- Sample: **[See a full sample report →](docs/sample-upgrade-plan.md)** ([rendered](https://getnib.github.io/depradar/sample-upgrade-plan.html)) — a complete report for the same public repo as the free digest (`Python-Markdown/markdown`): 12 ranked upgrades with effort estimates, 24 breaking-change quotes from upstream release notes, stale/single-maintainer evidence with dates, and transitive chains from its 45-package SBOM.
 
 ## Example Org Risk Scorecards
 
