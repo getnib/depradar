@@ -76,9 +76,9 @@ You can also run it locally:
 GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 ```
 
-## Free vs Pro ($19/mo)
+## Free vs Pro (Pro is planned — not part of today's offer)
 
-| | | Free Action | Pro — $19/mo |
+| | | Free Action | Pro — planned, not priced yet |
 |---|---|---|
 | Weekly `REPORT.md` + `feed.json` digest | ✅ | ✅ |
 | GHSA advisories for pip/npm + repo health | ✅ | ✅ |
@@ -93,11 +93,11 @@ GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 
 👉 **[Join the Pro waitlist](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Waitlist)** (one-click form, or use the [waitlist issue template](https://github.com/getnib/depradar/issues/new?template=waitlist.yml))
 
-### Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; planned price $29)
+### Dependency Risk Report & Upgrade Plan — $19 one-time (founding price; standard price $29 after the founding batch)
 
-Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)** — $19 one-time (founding price; planned price $29). Reservation only — no payment is taken today; we reply in the issue with a checkout link when it is live. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
+Want a human-reviewed, prioritized plan now? **[Request a Dependency Risk Report & Upgrade Plan](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)** — $19 one-time (founding price; standard price $29 after the founding batch). Reservation only — no payment is taken today; we reply in the issue with a checkout link when it is live. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
 
-- Scope: **public repos only** — the form asks only for the repo URL (`owner/repo`). No manifests, versions or secrets needed.
+- Scope: **public or private repos** — the form asks only for the repo URL (`owner/repo`); no manifests, versions or secrets needed. For a private repo the paid report is delivered as a private link once checkout is live (we reply in your issue to arrange it); for a public repo it is a public unlisted link.
 - Delivery: an **unlisted link** to your report within 24h (an unlisted link is public to anyone who has the URL).
 - Refund: **7-day refund, no questions asked** — reply in your request issue.
 - The report is a plan from public data — **not execution-verified**.
