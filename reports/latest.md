@@ -1,6 +1,6 @@
 # DepRadar report
 
-> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at 2026-12-20T08:50:13Z.
+> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at 2026-12-21T07:08:36Z.
 
 **Summary:** 9 packages/repos checked · 87 advisories found (critical: 2, high: 28, medium: 53, low: 4) · 0 errors
 
@@ -101,8 +101,8 @@
 | Repo | Stars | Open issues | Archived | Last push | Latest release | Flags |
 |---|---|---|---|---|---|---|
 | [psf/requests](https://github.com/psf/requests) | 54911 | 266 | no | 2026-12-07 | [v2.34.2](https://github.com/psf/requests/releases/tag/v2.34.2) 2026-05-14 | ok |
-| [lodash/lodash](https://github.com/lodash/lodash) | 61385 | 138 | no | 2026-10-01 | [4.18.1](https://github.com/lodash/lodash/releases/tag/4.18.1) 2026-04-01 | ok |
-| [getnib/depradar](https://github.com/getnib/depradar) | 0 | 0 | no | 2026-12-20 | [v1.0.0](https://github.com/getnib/depradar/releases/tag/v1.0.0) 2026-12-20 | ok |
+| [lodash/lodash](https://github.com/lodash/lodash) | 61376 | 140 | no | 2026-10-01 | [4.18.1](https://github.com/lodash/lodash/releases/tag/4.18.1) 2026-04-01 | ok |
+| [getnib/depradar](https://github.com/getnib/depradar) | 0 | 0 | no | 2026-12-21 | [v1.0.0](https://github.com/getnib/depradar/releases/tag/v1.0.0) 2026-12-20 | ok |
 
 ## Packages checked
 

@@ -1,6 +1,6 @@
 {
   "schema": "depradar.feed/v1",
-  "generated_at": "2026-12-20T08:50:13Z",
+  "generated_at": "2026-12-21T07:08:36Z",
   "source": "https://api.github.com",
   "deps_file": "deps.txt",
   "packages": [
@@ -934,15 +934,15 @@
       },
       "errors": [],
       "description": "A simple, yet elegant, HTTP library.",
-      "days_since_push": 12,
+      "days_since_push": 13,
       "flags": []
     },
     {
       "name": "lodash/lodash",
       "url": "https://github.com/lodash/lodash",
       "archived": false,
-      "stars": 61385,
-      "open_issues": 138,
+      "stars": 61376,
+      "open_issues": 140,
       "pushed_at": "2026-10-01T23:04:09Z",
       "default_branch": "main",
       "latest_release": {
@@ -953,7 +953,7 @@
       },
       "errors": [],
       "description": "A modern JavaScript utility library delivering modularity, performance, & extras.",
-      "days_since_push": 79,
+      "days_since_push": 80,
       "flags": []
     },
     {
@@ -962,7 +962,7 @@
       "archived": false,
       "stars": 0,
       "open_issues": 0,
-      "pushed_at": "2026-12-20T08:49:29Z",
+      "pushed_at": "2026-12-21T07:08:02Z",
       "default_branch": "main",
       "latest_release": {
         "tag": "v1.0.0",
@@ -971,7 +971,7 @@
         "html_url": "https://github.com/getnib/depradar/releases/tag/v1.0.0"
       },
       "errors": [],
-      "description": "Free GitHub Action: weekly dependency risk, security-advisory and release digest for your stack",
+      "description": "Free GitHub Action: weekly dependency risk, GHSA security-advisory and repo-health digest (REPORT.md + feed.json) for your stack",
       "days_since_push": 0,
       "flags": []
     }
