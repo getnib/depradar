@@ -206,6 +206,23 @@ github:psf/requests</code></pre>
     <p><a class="btn ghost" href="scorecards/index.html">See example scorecards</a></p>
   </div>
 </section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <h3>How do I pin GitHub Actions to a commit SHA?</h3>
+    <p>Resolve the tag or branch you run today to its full 40-character commit SHA, then reference it as <code>uses: owner/action@&lt;40-char-sha&gt; # vX.Y.Z</code> so humans still see the version. Pin the version you run now in one PR (a pure hardening diff), then bump majors separately; Dependabot or Renovate configured for <code>github-actions</code> will keep the SHA and trailing comment updated. A real before/after on our own repo is in the <a href="worked-example.html">worked example</a>, and the step-by-step is in <a href="https://dev.to/0xcindersec/unpinned-github-actions-17-refs-found-and-how-to-pin-them-by-sha-3pl4">Unpinned GitHub Actions: 17 refs found and how to pin them by SHA</a>.</p>
+    <h3>How to check whether your GitHub Actions are pinned</h3>
+    <p>Search your <code>.github/workflows/*.yml</code> for <code>uses:</code> lines and check what follows the <code>@</code>: a full 40-character hex commit SHA is pinned, while a tag like <code>@v4</code> or a branch like <code>@stable</code> is not. Doing that by hand across many files (and keeping it true as things change) is what the free <a href="https://github.com/getnib/depradar">DepRadar GitHub Action</a> does — it flags every <code>uses:</code> ref that is not SHA-pinned in the same weekly report as your dependency advisories. The full walkthrough is in <a href="https://dev.to/0xcindersec/unpinned-github-actions-17-refs-found-and-how-to-pin-them-by-sha-3pl4">this article</a>.</p>
+    <h3>What is an unpinned GitHub Action?</h3>
+    <p>It is a workflow <code>uses:</code> reference that points at a mutable tag or branch instead of an immutable commit SHA — for example <code>actions/checkout@v4</code> or <code>dtolnay/rust-toolchain@stable</code>. A tag can be re-pointed upstream, so the code executing in your CI can change without a commit in your repository; pinning to a full SHA stops that. See <a href="worked-example.html">our worked example</a> for 17 refs in one repo and the exact pinned replacement for each.</p>
+    <h3>What is a GHSA dependency digest?</h3>
+    <p>It is a report that matches each dependency version you actually have pinned against the GitHub Advisory Database (GHSA) ranges and lists what is affected, the severity, and the first patched version — plus things like repo health and abandoned dependencies. DepRadar's free GitHub Action writes a weekly <code>REPORT.md</code> + <code>feed.json</code> digest from public data, and a <a href="sample-upgrade-plan.html">real sample report</a> shows the output on a 45-package public SBOM. It is a prioritization plan from public data, not a security audit.</p>
+    <h3>Dependabot alternative for workflow files</h3>
+    <p>Dependabot answers "is this pinned version affected by an advisory?" and can bump action SHAs, but it does not tell you which dependency to upgrade first, what the breaking changes are, or which workflow <code>uses:</code> refs are tag-pinned in the first place. DepRadar is a free, MIT, stdlib-only GitHub Action that produces one weekly report covering GHSA matches for pip/npm/github deps, unpinned or outdated workflow refs, repo health, and quoted breaking-change notes — a complement to Dependabot rather than a replacement. Install it in 2 minutes from <a href="https://github.com/getnib/depradar">getnib/depradar</a>, or read the <a href="https://dev.to/0xcindersec/unpinned-github-actions-17-refs-found-and-how-to-pin-them-by-sha-3pl4">pinning walkthrough</a>.</p>
+    <p class="note">DepRadar is maintained by 0xcindersec. The free Action stays free and MIT; paid options (with AgentSteer, Inc. billing disclosure) are on the <a href="#pricing">pricing</a> section.</p>
+  </div>
+</section>
 </main>
 
 <footer>

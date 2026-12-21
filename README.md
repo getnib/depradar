@@ -110,6 +110,14 @@ Want a human-reviewed, prioritized plan now? **[Buy a Dependency Risk Report & U
 
 See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://getnib.github.io/depradar/worked-example.html)) — a real worked example on our own public repo [`getnib/nib`](https://github.com/getnib/nib): inputs (98 locked crates + 17 workflow action refs), findings (0 applicable GHSA advisories across 98 locked crates; 14 near-misses explained; all 17 Actions refs unpinned and 1–4 majors behind), a concrete proposed change (pin to commit SHAs; upgrade table), explicit limitations (plan from public data, not execution-verified), and the $19 founding / $29 standard offer.
 
+## Common questions
+
+- **How do I pin GitHub Actions to a commit SHA?** Resolve the tag to its full 40-char commit SHA and use `uses: owner/action@<sha> # vX.Y.Z`; keep pins updated with Dependabot/Renovate (`github-actions`) — full walkthrough: [worked example](https://getnib.github.io/depradar/worked-example.html) and [article #2](https://dev.to/0xcindersec/unpinned-github-actions-17-refs-found-and-how-to-pin-them-by-sha-3pl4).
+- **How to check whether your GitHub Actions are pinned:** (and what to do next): grep `.github/workflows/*.yml` for `uses:` and look for a 40-char hex SHA after `@`; the free DepRadar Action flags every ref that is not SHA-pinned in its weekly report.
+- **What is an unpinned GitHub Action?** A `uses:` ref pointing at a mutable tag or branch (e.g. `actions/checkout@v4`, `dtolnay/rust-toolchain@stable`) whose code can change without a commit in your repo — see the [worked example](https://getnib.github.io/depradar/worked-example.html).
+- **What is a GHSA dependency digest?** A report matching each pinned dependency version against GitHub Advisory Database ranges (affected range, severity, first patched version) plus repo health and upgrade notes — see the [real sample report](https://getnib.github.io/depradar/sample-upgrade-plan.html).
+- **Dependabot alternative for workflow files:** Dependabot checks pinned versions against advisories and can bump action SHAs; DepRadar adds ranked upgrades, quoted breaking-change notes and a list of also-unpinned workflow `uses:` refs in one weekly report (free, MIT).
+
 ## Example Org Risk Scorecards
 
 See **[example scorecards](https://getnib.github.io/depradar/scorecards/)** generated from live data for public repos (getnib org + well-known projects) — reproducible with [`scorecards.py`](scorecards.py).
