@@ -1,5 +1,5 @@
-name: Notify me about the planned Pro tier
-description: The Dependency Risk Report & Upgrade Plan checkout is already live ($19 founding / $29 standard, https://getnib.github.io/depradar/). Use this form only for one GitHub notification if a monthly Pro tier (re-run as an issue/PR + org rollup) launches.
+name: Notify me about private-repo monitoring (planned)
+description: Report checkout ($19 founding / $29 standard) and Pro monitoring ($99/month, public repos) are already live at https://getnib.github.io/depradar/. Use this form only for one GitHub notification if private-repo monitoring (planned; needs terms approval) launches.
 title: "Notify me: "
 labels: ["waitlist"]
 body:
@@ -8,7 +8,9 @@ body:
       value: |
         **Checkout for the Dependency Risk Report & Upgrade Plan is already live:** [buy the $19 founding report](https://buy.stripe.com/7sY7sL5oX38GbdB6CxfrW00) · [buy the $29 standard report](https://buy.stripe.com/14A3cv7x56kSgxV8KFfrW01). Payments are processed by AgentSteer, Inc. (operator of DepRadar); your card statement shows AGENTSTEER. 7-day full refund, no questions asked, starting when your report is delivered.
 
-        This form is only for a one-time GitHub notification **if** a planned monthly Pro tier (monthly re-run as an issue/PR in your repo + org rollup) launches. No price is attached and no payment is taken through this form.
+        **Already on sale:** reports ($19 founding / $29 standard) and [Pro monitoring — $99/month](https://buy.stripe.com/aFaaEX8B99x4a9x6CxfrW08) (public repos: monthly re-run as an issue/PR in your repo + org rollup); [Team pack — $79 (up to 5 repos)](https://buy.stripe.com/dRm4gz18HfVsepNe4ZfrW05); [Org audits — $199 up to 10 repos](https://buy.stripe.com/00w28reZx10y2H53qlfrW06) / [$499 up to 25 repos](https://buy.stripe.com/00w4gz7x524C95t7GBfrW07). Payments are processed by AgentSteer, Inc. (statement shows AGENTSTEER); 7-day refund, no questions asked.
+
+        This form is only for a one-time GitHub notification **if** private-repo monitoring launches (planned, pending terms approval). No payment is taken through this form.
   - type: dropdown
     id: stack
     attributes:

@@ -92,7 +92,7 @@ GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 | Abandoned / single-maintainer dependencies + transitive exposure | — | ✅ |
 | Delivery | — | 24h — unlisted link to the report (public to anyone who has the URL) |
 
-A planned Pro tier (monthly re-run as an issue/PR in your repo, org rollup) is **not part of today's offer and has no price**. Want a free mini-report for your repo first, or a question answered before paying? **[Open an issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Question)** — we reply within 1 business day.
+**More repos or monthly monitoring:** [Team pack — $79 (up to 5 repos)](https://buy.stripe.com/dRm4gz18HfVsepNe4ZfrW05) · [Org audit — $199 (up to 10 repos)](https://buy.stripe.com/00w28reZx10y2H53qlfrW06) · [Org audit — $499 (up to 25 repos)](https://buy.stripe.com/00w4gz7x524C95t7GBfrW07) · [Pro monitoring — $99/month](https://buy.stripe.com/aFaaEX8B99x4a9x6CxfrW08) (monthly re-run as an issue/PR in your repo + org rollup). Payments are processed by AgentSteer, Inc. (statement shows AGENTSTEER); 7-day full refund, no questions asked. Want a free mini-report for your repo first, or a question answered before paying? **[Open an issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Question)** — we reply within 1 business day.
 
 **Why not just Dependabot / `pip-audit` / `npm audit`?** Those tools list GHSA advisories. DepRadar's report tells you (1) **what to upgrade first** — risk-ranked, not a flat CVE dump; (2) **breaking changes** pulled from release notes/changelogs; (3) **abandoned or single-maintainer dependencies**; (4) **transitive exposure** — what pulls risky packages in.
 
