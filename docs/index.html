@@ -112,7 +112,7 @@ footer a{color:var(--mut)}
   <div class="wrap">
     <h2>Pricing</h2>
     <p class="note"><strong>Manage several repos or clients?</strong> There is a <a href="agency.html">$39/month cross-client maintenance report for agencies</a> — one combined upgrade plan, GHSA/risk matches, unpinned-Actions findings and client-ready summaries. First report free.</p>
-    <p class="note"><strong>0 of 25 founding reservations used so far.</strong> (The founding price applies to the first 25 reservations; $29 standard one-time after.)</p>
+    <p class="note"><strong>0 of 25 founding seats claimed so far.</strong> (The founding price applies to the first 25 reports; $29 standard one-time after.)</p>
     <div class="pricing">
       <div class="plan">
         <h3>Free Action</h3>
@@ -127,7 +127,7 @@ footer a{color:var(--mut)}
       </div>
       <div class="plan audit">
         <h3>Dependency Risk Report &amp; Upgrade Plan <span class="badge">one-time</span></h3>
-        <div class="price">$19<small> one-time founding price for the first 25 reservations · standard $29 one-time after</small></div>
+        <div class="price">$19<small> one-time founding price for the first 25 · standard $29 one-time after</small></div>
         <ul>
           <li>What to upgrade first — ranked, with effort</li>
           <li>Breaking changes pulled from release notes/changelogs</li>
@@ -137,16 +137,17 @@ footer a{color:var(--mut)}
           <li><strong>Works for private repos</strong> — the free Action runs inside your own CI with your own <code>GITHUB_TOKEN</code>, so nothing leaves your repo</li>
         </ul>
         <div class="cta">
-          <a class="btn gold" href="https://buy.stripe.com/7sY7sL5oX38GbdB6CxfrW00">Buy the report — $19 founding</a>
+          <a class="btn gold" href="https://buy.stripe.com/7sY7sL5oX38GbdB6CxfrW00">Buy the report — $19 founding</a> <a class="btn ghost" href="https://buy.stripe.com/14A3cv7x56kSgxV8KFfrW01">Standard — $29</a>
           <p class="note"><strong>Public repos only today.</strong> The free Action runs anywhere in your own CI (nothing leaves your repo). The $19 human-reviewed report uses the repo's public SBOM and public release notes. Private-repo reports are planned, pending terms approval. Never a manifest, secret or source file.</p>
-          <p class="note"><strong>$19 founding price for the first 25 reservations (standard $29 one-time after)</strong> — reserve now and we reply within 1 business day; checkout is open now; and your 7-day refund window starts when your report is delivered. We never ask for your repo contents, only its URL. <strong>Checkout is live — card payment on Stripe's secure page (no account needed).</strong> Not a security audit — a prioritization and upgrade plan; the report is a plan from public data, not an execution-verified fix. Prefer not to pay online? <a href="https://github.com/getnib/depradar/issues/new?template=audit-request.yml&amp;title=Report+request">Reserve by GitHub issue</a> (we reply with a payment link).</p>
+          <p class="note"><strong>$19 founding price for the first 25 reports (standard $29 one-time after)</strong> — checkout is live now: card payment on Stripe's secure page (no account needed) and your 7-day refund window starts when your report is delivered. We never ask for your repo contents, only its URL. Not a security audit — a prioritization and upgrade plan; the report is a plan from public data, not an execution-verified fix. Prefer to ask first? <a href="https://github.com/getnib/depradar/issues/new?template=audit-request.yml&amp;title=Report+request">Request by GitHub issue</a> (we reply within 1 business day with a payment link).</p>
+          <p class="note"><strong>Payments are processed by AgentSteer, Inc.</strong> (operator of DepRadar); your card statement shows <code>AGENTSTEER</code>. 7-day full refund, no questions asked, starting when your report is delivered.</p>
           <p class="note"><a href="sample-upgrade-plan.html">See a full sample report →</a> (real report for the public repo Python-Markdown/markdown: 45-package SBOM, 12 ranked upgrades, quoted breaking-change notes).</p>
-          <p class="note"><a href="worked-example.html">See a worked remediation example →</a> on our own public repo <a href="https://github.com/getnib/nib">getnib/nib</a>: real inputs, proposed change (pinned action SHAs + upgrade table), limitations, and the $19 founding / $29 standard reservation CTA.</p>
+          <p class="note"><a href="worked-example.html">See a worked remediation example →</a> on our own public repo <a href="https://github.com/getnib/nib">getnib/nib</a>: real inputs, proposed change (pinned action SHAs + upgrade table), limitations, and the $19 founding / $29 standard offer.</p>
         </div>
       </div>
     </div>
-    <p class="note"><strong>Who it's for:</strong> If you're a team with private repos trying to decide what to upgrade before your next security review, start with the free Action and the $29 report (founding price $19 for the first 25 reservations).</p>
-    <p class="note">Not ready to reserve? <a href="https://github.com/getnib/depradar/issues/new?template=waitlist.yml&amp;title=Notify+me">Get notified when checkout opens</a> — no payment today, one GitHub notification; no price attached.</p>
+    <p class="note"><strong>Who it's for:</strong> If you're a team with private repos trying to decide what to upgrade before your next security review, start with the free Action and the $29 report (founding price $19 for the first 25 reports).</p>
+    <p class="note">Want a free mini-report for your repo first, or a question answered before paying? <a href="https://github.com/getnib/depradar/issues/new?template=audit-request.yml&amp;title=Question">Open an issue</a> — we reply within 1 business day. A planned monthly Pro tier (re-run as an issue/PR + org rollup) has no price yet.</p>
   </div>
 </section>
 
@@ -155,10 +156,10 @@ footer a{color:var(--mut)}
     <h2>Private repos — what is public and what is not</h2>
     <ul class="mut">
       <li><strong>The free Action never sends us your code.</strong> It runs inside your own CI with your <code>GITHUB_TOKEN</code>; there is no DepRadar backend. <code>REPORT.md</code> and <code>feed.json</code> are written in your repo and stay there unless you choose to share them. Nothing from your repo is sent to us, and nothing is published.</li>
-      <li><strong>Your reservation is a public GitHub issue.</strong> It shows only what you type there — recommended: the repo URL <code>owner/repo</code> (you can ask us to delete the issue at any time). Never paste manifests, code or secrets.</li>
+      <li><strong>If you use the GitHub issue form, your request is a public GitHub issue.</strong> It shows only what you type there — recommended: the repo URL <code>owner/repo</code> (you can ask us to delete the issue at any time). Never paste manifests, code or secrets.</li>
       <li><strong>What the paid report uses:</strong> for a public repo, its public SBOM and public release notes; for a private repo, only the dependency data you choose to share from the Action's <code>REPORT.md</code> / <code>feed.json</code>. Never a manifest, secret or source file.</li>
       <li><strong>Public-repo report:</strong> delivered within 24h as an unlisted link — unlisted means public to anyone who has the URL.</li>
-      <li><strong>Private-repo report:</strong> planned — pending terms approval (not offered today). The reservation form is a public GitHub issue: never post private repo names or emails there.</li>
+      <li><strong>Private-repo report:</strong> planned — pending terms approval (not offered today). The GitHub issue form is public: never post private repo names or emails there.</li>
     </ul>
   </div>
 </section>

@@ -24,7 +24,7 @@ DepRadar exits `0` even on partial data and records any API errors in the report
 
 ## Questions / report delivery
 
-Contact: **0xcindersec@gmail.com** (email is the delivery/questions channel; reservation issues stay public with the repo URL only).
+Contact: **0xcindersec@gmail.com** (email is the delivery/questions channel; issue requests stay public with the repo URL only).
 
 ## Install (2 minutes)
 
@@ -92,13 +92,13 @@ GH_TOKEN=$(gh auth token) python3 depradar.py deps.txt
 | Abandoned / single-maintainer dependencies + transitive exposure | — | ✅ |
 | Delivery | — | 24h — unlisted link to the report (public to anyone who has the URL) |
 
-A planned Pro tier (monthly re-run as an issue/PR in your repo, org rollup) is **not part of today's offer and has no price**. Not ready to reserve? Get one notification when checkout opens: **[Notify me](https://github.com/getnib/depradar/issues/new?template=waitlist.yml&title=Notify+me)**.
+A planned Pro tier (monthly re-run as an issue/PR in your repo, org rollup) is **not part of today's offer and has no price**. Want a free mini-report for your repo first, or a question answered before paying? **[Open an issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Question)** — we reply within 1 business day.
 
 **Why not just Dependabot / `pip-audit` / `npm audit`?** Those tools list GHSA advisories. DepRadar's report tells you (1) **what to upgrade first** — risk-ranked, not a flat CVE dump; (2) **breaking changes** pulled from release notes/changelogs; (3) **abandoned or single-maintainer dependencies**; (4) **transitive exposure** — what pulls risky packages in.
 
 ### Dependency Risk Report & Upgrade Plan — $19 one-time founding price (standard $29 one-time after)
 
-Want a human-reviewed, prioritized plan now? **[Buy a Dependency Risk Report & Upgrade Plan — $19 founding, card via Stripe](https://buy.stripe.com/7sY7sL5oX38GbdB6CxfrW00)** (or [reserve by GitHub issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request)) — **$19 one-time founding price for the first 25 reservations; $29 standard one-time after.** Checkout is live on Stripe's secure page ($19 founding for the first 25 reservations, then $29 standard); or reserve by issue and we reply within 1 business day with the payment link, and the 7-day refund window starts when your report is delivered. Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
+Want a human-reviewed, prioritized plan now? **[Buy a Dependency Risk Report & Upgrade Plan — $19 founding, card via Stripe](https://buy.stripe.com/7sY7sL5oX38GbdB6CxfrW00)** or **[buy the $29 standard report](https://buy.stripe.com/14A3cv7x56kSgxV8KFfrW01)** (or [ask by GitHub issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request) and we reply within 1 business day with the payment link) — **$19 one-time founding price for the first 25 reports; $29 standard one-time after.** Checkout is live on Stripe's secure page; the 7-day refund window starts when your report is delivered. **Payments are processed by **AgentSteer, Inc.** (operator of DepRadar); your card statement shows `AGENTSTEER`. 7-day full refund, no questions asked, starting when your report is delivered.** Not a security audit — a prioritization and upgrade plan from public data: what to upgrade first, breaking changes from release notes, abandoned/single-maintainer deps and transitive exposure.
 
 - Scope: **public repos only** today — the form asks only for the repo URL (`owner/repo`); never a manifest, secret or source file. (Private-repo reports are planned, pending terms approval.) The free Action runs inside your own CI with your `GITHUB_TOKEN`, so no code leaves your repo.
 - Delivery (within 24h): an **unlisted link** to your report — public to anyone who has the URL.
@@ -108,7 +108,7 @@ Want a human-reviewed, prioritized plan now? **[Buy a Dependency Risk Report & U
 
 ## Worked remediation example (our own repo)
 
-See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://getnib.github.io/depradar/worked-example.html)) — a real worked example on our own public repo [`getnib/nib`](https://github.com/getnib/nib): inputs (98 locked crates + 17 workflow action refs), findings (0 applicable GHSA advisories across 98 locked crates; 14 near-misses explained; all 17 Actions refs unpinned and 1–4 majors behind), a concrete proposed change (pin to commit SHAs; upgrade table), explicit limitations (plan from public data, not execution-verified), and the $19 founding / $29 standard reservation CTA.
+See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://getnib.github.io/depradar/worked-example.html)) — a real worked example on our own public repo [`getnib/nib`](https://github.com/getnib/nib): inputs (98 locked crates + 17 workflow action refs), findings (0 applicable GHSA advisories across 98 locked crates; 14 near-misses explained; all 17 Actions refs unpinned and 1–4 majors behind), a concrete proposed change (pin to commit SHAs; upgrade table), explicit limitations (plan from public data, not execution-verified), and the $19 founding / $29 standard offer.
 
 ## Example Org Risk Scorecards
 
