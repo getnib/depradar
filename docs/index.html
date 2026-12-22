@@ -210,19 +210,19 @@ github:psf/requests</code></pre>
   </div>
 </section>
 
-<section id="faq">
+<section id="maintainer-quote">
   <div class="wrap">
-    <section>
-<div class="wrap">
-<h2>What a maintainer said</h2>
+    <h2>What a maintainer said</h2>
 <blockquote style="border-left:3px solid #4cc9f0;margin:12px 0;padding:6px 16px">
 <p>“I pinned the GitHub Actions to full commit SHAs and shipped 5.7.17 with a signed tag, build attestations and archive hashes in the npm package.”</p>
 <p class="mut" style="margin:6px 0 0">— <strong>dondai44423 (Bishesh Bhandari)</strong>, maintainer of <a href="https://github.com/dondai44423/donsetch">dondai44423/donsetch</a> (1,353★), 2026-12-22. <a href="https://github.com/dondai44423/donsetch/issues/531#issuecomment-7943717438">Their reply</a> · <a href="https://github.com/dondai44423/donsetch/issues/531#issuecomment-7944912599">quote permission</a>. We re-verified their pushed head: 34 of 34 action refs SHA-pinned, down from 27 unpinned.</p>
 </blockquote>
-</div>
+  </div>
 </section>
 
-<h2>Common questions</h2>
+<section id="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
     <h3>How do I pin GitHub Actions to a commit SHA?</h3>
     <p>Resolve the tag or branch you run today to its full 40-character commit SHA, then reference it as <code>uses: owner/action@&lt;40-char-sha&gt; # vX.Y.Z</code> so humans still see the version. Pin the version you run now in one PR (a pure hardening diff), then bump majors separately; Dependabot or Renovate configured for <code>github-actions</code> will keep the SHA and trailing comment updated. A real before/after on our own repo is in the <a href="worked-example.html">worked example</a>, and the step-by-step is in <a href="https://dev.to/0xcindersec/unpinned-github-actions-17-refs-found-and-how-to-pin-them-by-sha-3pl4">Unpinned GitHub Actions: 17 refs found and how to pin them by SHA</a>.</p>
     <h3>How to check whether your GitHub Actions are pinned</h3>
@@ -243,7 +243,7 @@ github:psf/requests</code></pre>
     <p><a href="https://github.com/getnib/depradar">getnib/depradar</a> · MIT licensed · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/getnib/depradar/issues">Issues</a></p>
     <p>DepRadar is brand new — the one quote on this page is published with the maintainer's permission and linked to its source; no other users or testimonials are claimed. Reports come from GitHub's public Advisory Database and repository metadata; informational only, verify before acting.</p>
   </div>
-<p>Questions or report delivery: <a href="mailto:0xcindersec@gmail.com">0xcindersec@gmail.com</a></p>
+<p>Questions or report delivery: <a href="mailto:hello@getdepradar.com">hello@getdepradar.com</a></p>
 </footer>
 </body>
 </html>
