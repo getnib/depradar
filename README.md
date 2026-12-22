@@ -14,17 +14,18 @@ For each entry in your `deps.txt`:
 
 - `pip:<package>` / `npm:<package>` — queries the live GitHub Security Advisory database (`/advisories?ecosystem=…&affects=…`) for known vulnerabilities, with severity, advisory ID + link, summary, publish date and the first patched version.
 - `github:<owner>/<repo>` — checks repository health: archived flag, stars, open issues, last push (stale >365 days is flagged) and latest release.
+- **GitHub Actions workflow refs (v1.1.0+)** — scans `.github/workflows/*.yml` / `*.yaml` and composite `action.yml` files in the repository: flags every `uses:` ref that is **not pinned to a full 40-character commit SHA**, resolves each pinned SHA to its release tag (dereferencing annotated tags through the Git tags API) and reports how many majors behind the latest release it is; tag refs behind the latest major and moving branch refs (e.g. `@stable`) are flagged too. Local `./…` and `docker://…` refs are skipped.
 
 It writes:
 
-- `REPORT.md` — a human-readable risk table + repository health section.
-- `feed.json` — machine-readable version of the same data for your own dashboards or alerts.
+- `REPORT.md` — a human-readable risk table, repository health section and a **GitHub Actions workflow refs** table (per-ref: pinned yes/no, resolved tag, latest release, majors behind).
+- `feed.json` — machine-readable version of the same data (`packages`, `repos`, `advisories`, `workflows`) for your own dashboards or alerts.
 
 DepRadar exits `0` even on partial data and records any API errors in the report footer.
 
 ## Questions / report delivery
 
-Contact: **0xcindersec@gmail.com** (email is the delivery/questions channel; issue requests stay public with the repo URL only).
+Questions or report delivery: [open an issue with the report-request form](https://github.com/getnib/depradar/issues/new?template=audit-request.yml). Issue requests are public GitHub issues — include only the repo URL (`owner/repo`), never manifests, secrets or email addresses.
 
 ## Install (2 minutes)
 
@@ -51,12 +52,12 @@ Contact: **0xcindersec@gmail.com** (email is the delivery/questions channel; iss
      digest:
        runs-on: ubuntu-latest
        steps:
-         - uses: actions/checkout@v4
-         - uses: getnib/depradar@v1
+         - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+         - uses: getnib/depradar@5d62c452e45d5c34504b2a030883675ea3c0b133 # v1.1.0
            with:
              deps-file: deps.txt
              report-path: REPORT.md
-         - uses: actions/upload-artifact@v4
+         - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
            with:
              name: depradar-report
              path: REPORT.md
@@ -115,10 +116,10 @@ See **[docs/worked-example.md](docs/worked-example.md)** ([rendered](https://get
 ## Common questions
 
 - **How do I pin GitHub Actions to a commit SHA?** Resolve the tag to its full 40-char commit SHA and use `uses: owner/action@<sha> # vX.Y.Z`; keep pins updated with Dependabot/Renovate (`github-actions`) — full walkthrough: [worked example](https://getnib.github.io/depradar/worked-example.html) and [article #2](https://dev.to/0xcindersec/unpinned-github-actions-17-refs-found-and-how-to-pin-them-by-sha-3pl4).
-- **How to check whether your GitHub Actions are pinned:** (and what to do next): grep `.github/workflows/*.yml` for `uses:` and look for a 40-char hex SHA after `@`; the free DepRadar Action flags every ref that is not SHA-pinned in its weekly report.
+- **How to check whether your GitHub Actions are pinned:** (and what to do next): grep `.github/workflows/*.yml` for `uses:` and look for a 40-char hex SHA after `@`; the free DepRadar Action (v1.1.0+) flags every ref that is not SHA-pinned — and every pinned ref that is behind its latest major release — in its weekly report.
 - **What is an unpinned GitHub Action?** A `uses:` ref pointing at a mutable tag or branch (e.g. `actions/checkout@v4`, `dtolnay/rust-toolchain@stable`) whose code can change without a commit in your repo — see the [worked example](https://getnib.github.io/depradar/worked-example.html).
 - **What is a GHSA dependency digest?** A report matching each pinned dependency version against GitHub Advisory Database ranges (affected range, severity, first patched version) plus repo health and upgrade notes — see the [real sample report](https://getnib.github.io/depradar/sample-upgrade-plan.html).
-- **Dependabot alternative for workflow files:** Dependabot checks pinned versions against advisories and can bump action SHAs; DepRadar adds ranked upgrades, quoted breaking-change notes and a list of also-unpinned workflow `uses:` refs in one weekly report (free, MIT).
+- **Dependabot alternative for workflow files:** Dependabot checks pinned versions against advisories and can bump action SHAs; DepRadar (v1.1.0+) adds ranked upgrades, quoted breaking-change notes and a list of unpinned or outdated workflow `uses:` refs in one weekly report (free, MIT).
 
 ## Example Org Risk Scorecards
 
