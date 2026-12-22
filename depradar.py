@@ -19,13 +19,15 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
-UA = "depradar/0.1 (+https://github.com/getnib/depradar)"
+VERSION = "1.1.0"
+UA = "depradar/%s (+https://github.com/getnib/depradar)" % VERSION
 SEV_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3, "unknown": 4}
 VALID_ECOSYSTEMS = ("pip", "npm")
 
@@ -215,6 +217,225 @@ def check_repo(full, token):
     return rec
 
 
+# ---------------------------------------------------------------------------
+# GitHub Actions workflow / composite action `uses:` scan (v1.1.0)
+# ---------------------------------------------------------------------------
+
+SKIP_DIRS = {".git", "node_modules", "vendor", "third_party", "target", "dist", "build"}
+
+
+def find_workflow_files(root="."):
+    """Return sorted list of workflow + composite action files under `root`."""
+    found = []
+    wf_dir = os.path.join(root, ".github", "workflows")
+    if os.path.isdir(wf_dir):
+        for name in sorted(os.listdir(wf_dir)):
+            if name.endswith((".yml", ".yaml")):
+                found.append(os.path.relpath(os.path.join(wf_dir, name), root))
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".") or d == ".github"]
+        for name in filenames:
+            if name in ("action.yml", "action.yaml"):
+                rel = os.path.relpath(os.path.join(dirpath, name), root)
+                if rel not in found:
+                    found.append(rel)
+    # the action does not scan its own definition when run from the repo root
+    return sorted(found)
+
+
+def parse_uses_refs(root, files):
+    """Extract remote `uses:` refs from workflow/action files.
+
+    Returns (refs, errors); each ref is a dict with file, line, raw, action,
+    ref, pinned (40-char hex sha after @).
+    """
+    refs, errors = [], []
+    uses_re = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^\s#'\"]+)['\"]?")
+    for rel in files:
+        path = os.path.join(root, rel)
+        try:
+            with open(path, "r", encoding="utf-8", errors="replace") as fh:
+                lines = fh.read().splitlines()
+        except OSError as e:
+            errors.append("%s: %s" % (rel, e))
+            continue
+        for lineno, line in enumerate(lines, 1):
+            stripped = line.lstrip()
+            if stripped.startswith("#"):
+                continue
+            m = uses_re.match(line)
+            if not m:
+                continue
+            raw = m.group(1)
+            if raw.startswith("./") or raw.startswith("docker://"):
+                continue
+            if "@" not in raw:
+                errors.append("%s:%d: uses: ref without @: %s" % (rel, lineno, raw))
+                continue
+            action_path, after = raw.rsplit("@", 1)
+            parts = action_path.split("/")
+            if len(parts) < 2:
+                errors.append("%s:%d: unrecognised action ref: %s" % (rel, lineno, raw))
+                continue
+            owner, repo = parts[0], parts[1]
+            pinned = bool(re.fullmatch(r"[0-9a-fA-F]{40}", after))
+            refs.append({"file": rel, "line": lineno, "raw": raw,
+                         "action": action_path, "owner": owner, "repo": repo,
+                         "ref": after, "pinned": pinned})
+    return refs, errors
+
+
+def _git_ref_sha(owner, repo, ref, token, cache):
+    """Resolve a tag or branch name to its commit SHA, dereferencing annotated tags."""
+    key = ("ref", owner, repo, ref)
+    if key in cache:
+        return cache[key]
+    base = "%s/repos/%s/%s" % (API, urllib.parse.quote(owner), urllib.parse.quote(repo))
+    out_sha, out_err = None, None
+    # tags first (git/ref/tags/<ref>), then branches
+    for kind in ("tags", "heads"):
+        data, err = get_json("%s/git/ref/%s/%s" % (base, kind, urllib.parse.quote(ref, safe="")), token)
+        if err:
+            if err.startswith("HTTP 404"):
+                continue
+            out_err = err
+            break
+        if isinstance(data, dict):
+            obj = data.get("object") or {}
+            sha = obj.get("sha")
+            if obj.get("type") == "tag" and sha:
+                tag_obj, terr = get_json("%s/git/tags/%s" % (base, sha), token)
+                if terr:
+                    out_err = terr
+                elif isinstance(tag_obj, dict):
+                    sha = (tag_obj.get("object") or {}).get("sha") or sha
+            if sha:
+                out_sha = sha
+                break
+    cache[key] = (out_sha, out_err)
+    return cache[key]
+
+
+def _latest_release(owner, repo, token, cache):
+    key = ("latest", owner, repo)
+    if key in cache:
+        return cache[key]
+    base = "%s/repos/%s/%s" % (API, urllib.parse.quote(owner), urllib.parse.quote(repo))
+    data, err = get_json("%s/releases/latest" % base, token)
+    if err:
+        res = (None, None if err.startswith("HTTP 404") else err)
+        cache[key] = res
+        return res
+    tag = data.get("tag_name") if isinstance(data, dict) else None
+    res = (tag, None)
+    cache[key] = res
+    return res
+
+
+def _tag_for_sha(owner, repo, sha, token, cache):
+    """Find a release tag whose (dereferenced) commit equals `sha`."""
+    key = ("sha_tag", owner, repo, sha)
+    if key in cache:
+        return cache[key]
+    base = "%s/repos/%s/%s" % (API, urllib.parse.quote(owner), urllib.parse.quote(repo))
+    data, err = get_json("%s/releases?per_page=100" % base, token)
+    if err or not isinstance(data, list):
+        res = (None, err if err else "unexpected releases payload")
+        cache[key] = res
+        return res
+    for rel in data:
+        tag = rel.get("tag_name")
+        if not tag:
+            continue
+        rsha, _ = _git_ref_sha(owner, repo, tag, token, cache)
+        if rsha and rsha.lower() == str(sha).lower():
+            res = (tag, None)
+            cache[key] = res
+            return res
+    res = (None, None)
+    cache[key] = res
+    return res
+
+
+def _major(name):
+    if not name:
+        return None
+    m = re.search(r"(\d+)", str(name))
+    return int(m.group(1)) if m else None
+
+
+def scan_workflows(root=".", token=None):
+    """Scan workflows/composite actions for `uses:` refs.
+
+    Flags refs not pinned to a 40-char commit SHA, resolves pinned SHAs to a
+    release tag, and reports how many majors behind latest release each action is.
+    """
+    files = find_workflow_files(root)
+    refs, errors = parse_uses_refs(root, files)
+    cache = {}
+    out_refs = []
+    for r in refs:
+        owner, repo, ref = r["owner"], r["repo"], r["ref"]
+        rec = {"file": r["file"], "line": r["line"], "action": r["action"],
+               "ref": ref, "pinned": r["pinned"], "sha": None,
+               "resolved_tag": None, "latest_release": None,
+               "majors_behind": None, "kind": None, "note": ""}
+        latest, lerr = _latest_release(owner, repo, token, cache)
+        rec["latest_release"] = latest
+        if lerr:
+            rec["note"] = "latest release: " + lerr
+        if r["pinned"]:
+            rec["kind"] = "pinned-sha"
+            rec["sha"] = ref.lower()
+            tag, terr = _tag_for_sha(owner, repo, ref, token, cache)
+            if terr:
+                rec["note"] = (rec["note"] + "; tag lookup: " + terr).strip("; ")
+            if tag:
+                rec["resolved_tag"] = tag
+                cur_maj, lat_maj = _major(tag), _major(latest)
+                if cur_maj is not None and lat_maj is not None:
+                    rec["majors_behind"] = max(0, lat_maj - cur_maj)
+            elif not terr and latest:
+                rec["note"] = (rec["note"] + "; pinned SHA not matched to a release tag").strip("; ")
+        else:
+            rec["kind"] = "branch" if not re.match(r"^v?\d", ref) else "tag"
+            if rec["kind"] == "tag":
+                cur_maj, lat_maj = _major(ref), _major(latest)
+                if cur_maj is not None and lat_maj is not None:
+                    rec["majors_behind"] = max(0, lat_maj - cur_maj)
+                rec["note"] = "mutable tag — pin to a commit SHA"
+            else:
+                rec["note"] = "moving branch ref — pin to a commit SHA"
+        if rec["note"] == "":
+            rec["note"] = "ok"
+        out_refs.append(rec)
+    # summary
+    actions = {}
+    for r in out_refs:
+        a = r["action"]
+        actions.setdefault(a, {"action": a, "count": 0, "unpinned": 0,
+                               "latest_release": r["latest_release"],
+                               "max_majors_behind": None})
+        actions[a]["count"] += 1
+        if not r["pinned"]:
+            actions[a]["unpinned"] += 1
+        if r["majors_behind"] is not None:
+            cur = actions[a]["max_majors_behind"]
+            actions[a]["max_majors_behind"] = r["majors_behind"] if cur is None else max(cur, r["majors_behind"])
+    action_list = sorted(actions.values(), key=lambda a: (-a["count"], a["action"]))
+    return {
+        "files": files,
+        "total_refs": len(out_refs),
+        "distinct_actions": len(action_list),
+        "pinned": sum(1 for r in out_refs if r["pinned"]),
+        "unpinned": sum(1 for r in out_refs if not r["pinned"]),
+        "behind_latest": sum(1 for r in out_refs if (r["majors_behind"] or 0) > 0),
+        "actions": action_list,
+        "refs": out_refs,
+        "errors": errors,
+    }
+
+
 def md_escape(s, limit=110):
     s = (s or "").replace("|", "\\|").replace("\n", " ").strip()
     if len(s) > limit:
@@ -236,10 +457,16 @@ def build_report(result):
     lines.append("")
     lines.append("> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at %s." % gen)
     lines.append("")
-    lines.append("**Summary:** %d packages/repos checked · %d advisories found (%s) · %d errors" % (
+    wf = result.get("workflows") or {}
+    wf_summary = ""
+    if wf.get("files"):
+        wf_summary = " · %d workflow `uses:` refs across %d actions (%d not pinned to a commit SHA, %d behind latest major)" % (
+            wf.get("total_refs", 0), wf.get("distinct_actions", 0),
+            wf.get("unpinned", 0), wf.get("behind_latest", 0))
+    lines.append("**Summary:** %d packages/repos checked · %d advisories found (%s) · %d errors%s" % (
         s["packages_checked"], s["advisories_found"],
         ", ".join("%s: %d" % (k, v) for k, v in s["severity_counts"].items() if v) or "none",
-        len(result["errors"])))
+        len(result["errors"]), wf_summary))
     lines.append("")
     # ---- Risk table
     lines.append("## Security advisories")
@@ -281,6 +508,36 @@ def build_report(result):
                 rel_s,
                 ", ".join(r.get("flags") or []) or "ok"))
     lines.append("")
+    # ---- GitHub Actions workflow refs
+    lines.append("## GitHub Actions workflow refs")
+    lines.append("")
+    wf = result.get("workflows") or {}
+    if not wf.get("files"):
+        lines.append("No `.github/workflows/*.yml` or composite `action.yml` files found in this checkout.")
+    else:
+        lines.append("Scanned %d workflow/action files: %d remote `uses:` refs across %d actions — **%d not pinned to a full commit SHA**, **%d behind the latest major release**." % (
+            len(wf["files"]), wf["total_refs"], wf["distinct_actions"], wf["unpinned"], wf["behind_latest"]))
+        lines.append("")
+        lines.append("| Workflow file:line | Action | Ref | Pinned | Resolved tag | Latest release | Majors behind | Note |")
+        lines.append("|---|---|---|---|---|---|---|---|")
+        for r in wf["refs"]:
+            ref_s = ("`%s`" % r["ref"]) if r["kind"] != "pinned-sha" else ("`%s`" % (r["sha"][:12] + "…"))
+            note = r.get("note") or ""
+            lines.append("| `%s:%d` | `%s` | %s | %s | %s | %s | %s | %s |" % (
+                r["file"], r["line"], r["action"], ref_s,
+                "yes" if r["pinned"] else "**no**",
+                r.get("resolved_tag") or "—",
+                r.get("latest_release") or "—",
+                "—" if r.get("majors_behind") is None else r["majors_behind"],
+                md_escape(note)))
+        lines.append("")
+        lines.append("**Per action:** " + ", ".join(
+            "`%s` ×%d%s%s" % (a["action"], a["count"],
+                              (" (%d unpinned)" % a["unpinned"]) if a["unpinned"] else "",
+                              (" — %d major(s) behind" % a["max_majors_behind"]) if a.get("max_majors_behind") else "")
+            for a in wf["actions"]))
+    lines.append("")
+    lines.append("")
     # ---- Packages checked
     lines.append("## Packages checked")
     lines.append("")
@@ -306,6 +563,7 @@ def main(argv=None):
     ap.add_argument("deps", nargs="?", default="deps.txt", help="deps file (default deps.txt)")
     ap.add_argument("--report-path", default="REPORT.md", help="markdown report output path")
     ap.add_argument("--feed-path", default="feed.json", help="json feed output path")
+    ap.add_argument("--workflows-dir", default=".", help="repository root to scan for .github/workflows and composite action.yml (default .)")
     args = ap.parse_args(argv)
 
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
@@ -324,6 +582,7 @@ def main(argv=None):
         "packages": [],
         "repos": [],
         "advisories": [],
+        "workflows": None,
         "errors": list(errors),
         "summary": {},
     }
@@ -350,6 +609,11 @@ def main(argv=None):
                 result["errors"].append("github:%s -> %s" % (name, e))
             result["repos"].append(rec)
 
+    wf = scan_workflows(args.workflows_dir, token)
+    result["workflows"] = wf
+    for e in wf.get("errors") or []:
+        result["errors"].append("workflows -> %s" % e)
+
     result["advisories"].sort(key=lambda a: (SEV_RANK.get(a.get("severity"), 9),))
     result["advisories"].sort(key=lambda a: a.get("published_at") or "", reverse=True)
     # stable sort keeps severity bucket primary, newest first secondary
@@ -362,6 +626,8 @@ def main(argv=None):
         "github_repos": len(result["repos"]),
         "advisories_found": len(result["advisories"]),
         "severity_counts": severity_counts,
+        "workflow_refs": wf.get("total_refs", 0),
+        "workflow_refs_unpinned": wf.get("unpinned", 0),
         "errors": len(result["errors"]),
     }
 
@@ -373,8 +639,9 @@ def main(argv=None):
         fh.write("\n")
 
     s = result["summary"]
-    print("DepRadar: %d checked, %d advisories, %d errors -> %s, %s" % (
-        s["packages_checked"], s["advisories_found"], s["errors"],
+    print("DepRadar %s: %d checked, %d advisories, %d workflow refs (%d unpinned), %d errors -> %s, %s" % (
+        VERSION, s["packages_checked"], s["advisories_found"], s.get("workflow_refs", 0),
+        s.get("workflow_refs_unpinned", 0), s["errors"],
         args.report_path, args.feed_path))
     return 0
 

@@ -1,5 +1,5 @@
 name: 'DepRadar'
-description: 'Weekly dependency risk, GHSA security-advisory and release digest from live GitHub data'
+description: 'Weekly dependency risk, GHSA security-advisory, GitHub Actions ref-pinning and release digest from live GitHub data'
 branding:
   icon: 'radar'
   color: 'blue'
@@ -20,6 +20,10 @@ inputs:
     description: 'If true, commit the report into reports/ (dated file + latest.md/latest.json) and push to the current branch'
     required: false
     default: 'false'
+  workflows-dir:
+    description: 'Repository root to scan for .github/workflows/*.yml and composite action.yml files'
+    required: false
+    default: '.'
   github-token:
     description: 'Token used for GitHub API requests and (when commit-report is true) pushing the report commit'
     required: false
@@ -34,7 +38,8 @@ runs:
       run: |
         python3 "${{ github.action_path }}/depradar.py" "${{ inputs.deps-file }}" \
           --report-path "${{ inputs.report-path }}" \
-          --feed-path "${{ inputs.feed-path }}"
+          --feed-path "${{ inputs.feed-path }}" \
+          --workflows-dir "${{ inputs.workflows-dir }}"
 
     - name: Job summary
       shell: bash
