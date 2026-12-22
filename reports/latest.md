@@ -1,8 +1,8 @@
 # DepRadar report
 
-> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at 2026-12-21T07:08:36Z.
+> Weekly dependency risk, security-advisory and release digest. Generated from live `api.github.com` data at 2026-12-22T02:41:11Z.
 
-**Summary:** 9 packages/repos checked · 87 advisories found (critical: 2, high: 28, medium: 53, low: 4) · 0 errors
+**Summary:** 9 packages/repos checked · 87 advisories found (critical: 2, high: 28, medium: 53, low: 4) · 0 errors · 3 workflow `uses:` refs across 2 actions (3 not pinned to a commit SHA, 3 behind latest major)
 
 ## Security advisories
 
@@ -100,9 +100,22 @@
 
 | Repo | Stars | Open issues | Archived | Last push | Latest release | Flags |
 |---|---|---|---|---|---|---|
-| [psf/requests](https://github.com/psf/requests) | 54911 | 266 | no | 2026-12-07 | [v2.34.2](https://github.com/psf/requests/releases/tag/v2.34.2) 2026-05-14 | ok |
-| [lodash/lodash](https://github.com/lodash/lodash) | 61376 | 140 | no | 2026-10-01 | [4.18.1](https://github.com/lodash/lodash/releases/tag/4.18.1) 2026-04-01 | ok |
-| [getnib/depradar](https://github.com/getnib/depradar) | 0 | 0 | no | 2026-12-21 | [v1.0.0](https://github.com/getnib/depradar/releases/tag/v1.0.0) 2026-12-20 | ok |
+| [psf/requests](https://github.com/psf/requests) | 54927 | 266 | no | 2026-12-07 | [v2.34.2](https://github.com/psf/requests/releases/tag/v2.34.2) 2026-05-14 | ok |
+| [lodash/lodash](https://github.com/lodash/lodash) | 61382 | 141 | no | 2026-10-01 | [4.18.1](https://github.com/lodash/lodash/releases/tag/4.18.1) 2026-04-01 | ok |
+| [getnib/depradar](https://github.com/getnib/depradar) | 0 | 0 | no | 2026-12-22 | [v1.0.0](https://github.com/getnib/depradar/releases/tag/v1.0.0) 2026-12-20 | ok |
+
+## GitHub Actions workflow refs
+
+Scanned 3 workflow/action files: 3 remote `uses:` refs across 2 actions — **3 not pinned to a full commit SHA**, **3 behind the latest major release**.
+
+| Workflow file:line | Action | Ref | Pinned | Resolved tag | Latest release | Majors behind | Note |
+|---|---|---|---|---|---|---|---|
+| `.github/workflows/depradar.yml:29` | `actions/checkout` | `v4` | **no** | — | v7.0.1 | 3 | mutable tag — pin to a commit SHA |
+| `.github/workflows/depradar.yml:44` | `actions/upload-artifact` | `v4` | **no** | — | v7.0.2 | 3 | mutable tag — pin to a commit SHA |
+| `.github/workflows/reservation-intake.yml:30` | `actions/checkout` | `v4` | **no** | — | v7.0.1 | 3 | mutable tag — pin to a commit SHA |
+
+**Per action:** `actions/checkout` ×2 (2 unpinned) — 3 major(s) behind, `actions/upload-artifact` ×1 (1 unpinned) — 3 major(s) behind
+
 
 ## Packages checked
 
