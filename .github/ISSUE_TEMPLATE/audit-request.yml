@@ -1,5 +1,5 @@
 name: Request a Dependency Risk Report & Upgrade Plan ($19 founding / $29 standard one-time)
-description: Request a prioritized dependency risk report and upgrade plan from public data (public repos only today). $19 founding price for the first 25 reports, $29 standard after. Checkout is live: pay by card at (not for sale at the moment) ($19 founding) or (not for sale at the moment) ($29 standard), or submit this issue and we reply within 1 business day with the link. Payments are processed by AgentSteer, Inc. (card statement shows AGENTSTEER); 7-day full refund, no questions asked, starting when your report is delivered.
+description: Request a prioritized dependency risk report and upgrade plan from public data (public repos only today). $19 founding price for the first 25 reports, $29 standard after. Not for sale at the moment: no checkout is open ($19 founding) or (not for sale at the moment) ($29 standard), or submit this issue and we reply within 1 business day with the link. Payments are processed by Moxyard (card statement shows MOXYARD); 7-day full refund, no questions asked, starting when your report is delivered.
 title: "Report request: "
 labels: ["audit-request"]
 body:
@@ -14,7 +14,7 @@ body:
         **Delivery within 24h:** an unlisted link to the report — unlisted means public to anyone who has the URL. The report is a plan from public data, not execution-verified. **7-day refund, no questions asked** — reply in this issue.
         **Checkout is closed:** *Not for sale at the moment* · *Not for sale at the moment* — or submit this issue and we reply within 1 business day with the payment link.
 
-        **Payments are processed by AgentSteer, Inc.** (operator of DepRadar); your card statement shows `AGENTSTEER`. 7-day full refund, no questions asked, starting when your report is delivered.
+        **Not for sale at the moment.** No payment is taken. DepRadar is operated by Moxyard.
         This issue is **public**: it shows only the repo URL you enter below. Do not paste manifests, versions, private code or secrets, or any email address.
   - type: input
     id: repo

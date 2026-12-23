@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Checkout for the Dependency Risk Report & Upgrade Plan is not open:** *Not for sale at the moment* · *Not for sale at the moment*. Payments are processed by AgentSteer, Inc. (operator of DepRadar); your card statement shows AGENTSTEER. 7-day full refund, no questions asked, starting when your report is delivered.
+        **Checkout for the Dependency Risk Report & Upgrade Plan is not open:** *Not for sale at the moment* · *Not for sale at the moment*. Not for sale at the moment; no payment is taken. DepRadar is operated by Moxyard.
 
-        **Not for sale at the moment:** reports ($19 founding / $29 standard) and *Not for sale at the moment* (public repos: monthly re-run as an issue/PR in your repo + org rollup); *Not for sale at the moment*; *Not for sale at the moment* / *Not for sale at the moment*. Payments are processed by AgentSteer, Inc. (statement shows AGENTSTEER); 7-day refund, no questions asked.
+        **Not for sale at the moment:** reports ($19 founding / $29 standard) and *Not for sale at the moment* (public repos: monthly re-run as an issue/PR in your repo + org rollup); *Not for sale at the moment*; *Not for sale at the moment* / *Not for sale at the moment*. Payments are processed by Moxyard (statement shows MOXYARD); 7-day refund, no questions asked.
 
         This form is only for a one-time GitHub notification **if** private-repo monitoring launches (planned, pending terms approval). No payment is taken through this form.
   - type: dropdown

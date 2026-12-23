@@ -162,7 +162,7 @@ The free teaser (`docs/sample-report.md`, same repo, same data source) is a flat
 
 ## (f) Buy a report for your repo
 
-**→ *Not for sale at the moment*** — checkout is live (*Not for sale at the moment*). Payments are processed by AgentSteer, Inc. (card statement shows AGENTSTEER). 7-day full refund, no questions asked, starting when your report is delivered. Scope today: **public repos only** — checkout asks only for your repo URL (`owner/repo`); the paid report uses only your repo's public dependency data (SBOM, advisory database, release notes) — never a manifest, secret or source file. Delivery within 24h: unlisted link (public to anyone who has the URL). Prefer to ask first? [Open an issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request) and we reply within 1 business day. Not a security audit — a prioritisation and upgrade plan from public data; not execution-verified.
+**→ *Not for sale at the moment*** (*Not for sale at the moment*). 7-day full refund, no questions asked, starting when your report is delivered. Scope today: **public repos only** — checkout asks only for your repo URL (`owner/repo`); the paid report uses only your repo's public dependency data (SBOM, advisory database, release notes) — never a manifest, secret or source file. Delivery within 24h: unlisted link (public to anyone who has the URL). Prefer to ask first? [Open an issue](https://github.com/getnib/depradar/issues/new?template=audit-request.yml&title=Report+request) and we reply within 1 business day. Not a security audit — a prioritisation and upgrade plan from public data; not execution-verified.
 
 ---
 
